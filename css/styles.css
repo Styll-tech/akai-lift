@@ -5114,6 +5114,21 @@ html[data-theme="dark"] .ui-menu-divider {
   background: var(--border-subtle);
 }
 
+#google-btn-slot {
+  width: fit-content !important;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 999px;
+  overflow: hidden;
+  line-height: 0;
+  color-scheme: light;
+}
+
+#google-btn-slot iframe {
+  border-radius: 999px !important;
+  display: block;
+}
+
 html[data-theme="dark"] .ui-select-option,
 html[data-theme="dark"] .ui-menu-item {
   color: var(--text-primary);
