@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#18181b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IF Admin" />
+  <link rel="manifest" href="/admin-manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/admin-icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/admin-icon-192.png" />
+  <title>AKAI LIFT Admin — Club Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>try{if(localStorage.getItem("ironforge_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(_){}</script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Admin Login Gate (shown until authenticated on server) -->
+  <section id="admin-login-view" class="admin-login-shell">
+    <div class="card admin-login-card">
+      <div class="admin-login-brand">
+        <span class="brand-mark" aria-hidden="true">赤</span>
+        <div>
+          <strong class="admin-login-title">AKAI LIFT ADMIN</strong>
+          <small class="admin-login-sub">Club Control Panel</small>
+        </div>
+      </div>
+
+      <h1 class="admin-heading-sm">Admin Sign In</h1>
+      <p class="admin-helper-text">Sign in with your Owner or Staff account to run the gym website.</p>
+
+      <div id="admin-login-error" class="form-error" role="alert"></div>
+
+      <form id="admin-login-form" class="admin-stack-sm">
+        <div class="field">
+          <label for="admin-email">Email</label>
+          <input id="admin-email" type="email" class="input" placeholder="you@example.com" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <div class="admin-pw-wrap">
+            <input id="admin-password" type="password" class="input" placeholder="Enter your admin password" autocomplete="current-password" required />
+            <button type="button" id="admin-pw-toggle" class="btn btn-ghost btn-sm admin-pw-btn" aria-label="Show or hide password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="admin-login-submit" class="btn btn-primary admin-full-btn">
+          Sign In to Admin Panel
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <a href="index.html" class="btn btn-outline btn-sm admin-full-btn">← Back to Main Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Workspace -->
+  <div id="admin-app" class="admin-shell" hidden>
+    <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop" hidden></div>
+
+    <!-- Desktop Sidebar / Mobile Drawer -->
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-sidebar-top">
+        <a href="index.html" class="brand admin-brand-light">
+          <span class="brand-mark" aria-hidden="true">赤</span>
+          <span class="brand-stack"><span>AKAI<em>LIFT</em></span><span class="brand-jp-sub" aria-hidden="true">赤リフト</span></span>
+        </a>
+        <button type="button" id="admin-drawer-close" class="admin-drawer-close" aria-label="Close Menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      </div>
+
+      <div class="admin-user-card">
+        <div class="admin-user-avatar" id="admin-user-avatar">CO</div>
+        <div class="admin-user-info">
+          <strong id="admin-user-name">Admin</strong>
+          <small id="admin-user-email">admin@akailift.fit</small>
+        </div>
+        <span class="admin-role-pill" id="admin-user-role">Owner</span>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav">
+        <span class="admin-nav-group">Overview</span>
+        <button type="button" class="admin-nav-btn active" data-page="dashboard"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></button>
+        <button type="button" class="admin-nav-btn" data-page="checkin"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Front-Desk Check-In</span></button>
+
+        <span class="admin-nav-group">Gym &amp; Members</span>
+        <button type="button" class="admin-nav-btn" data-page="memberships"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Membership Records</span></button>
+        <button type="button" class="admin-nav-btn" data-page="classes"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Classes &amp; Bookings</span></button>
+        <button type="button" class="admin-nav-btn" data-page="demo-users"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span>Demo Users</span></button>
+        <button type="button" class="admin-nav-btn" data-page="inquiries"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Customer Inquiries</span></button>
+        <button type="button" class="admin-nav-btn" data-page="support"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Customer Support</span></button>
+        <button type="button" class="admin-nav-btn" data-page="members"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Members and Profiles</span></button>
+        <button type="button" class="admin-nav-btn" data-page="favorites"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>User Orders &amp; Favorites</span></button>
+
+        <span class="admin-nav-group">Store &amp; Orders</span>
+        <button type="button" class="admin-nav-btn" data-page="shop"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Shop Manager</span></button>
+        <button type="button" class="admin-nav-btn" data-page="orders"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Orders and Bills</span></button>
+        <button type="button" class="admin-nav-btn" data-page="coupons"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span>Promo Codes</span></button>
+        <button type="button" class="admin-nav-btn" data-page="reviews"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Product Reviews</span></button>
+
+        <span class="admin-nav-group">Site &amp; System</span>
+        <button type="button" class="admin-nav-btn" data-page="editor"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Website Editor</span></button>
+        <button type="button" class="admin-nav-btn" data-page="reports"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Excel Reports</span></button>
+        <button type="button" class="admin-nav-btn" data-page="settings" data-owner-only="1"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+        <button type="button" class="admin-nav-btn" data-page="activity"><svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Activity Log</span></button>
+      </nav>
+
+      <div class="admin-sidebar-bottom">
+        <button type="button" id="open-phone-app-btn" class="btn btn-outline-light admin-full-btn">Open on Phone / Tablet</button>
+        <button type="button" id="install-admin-app-btn" class="btn btn-primary admin-full-btn" hidden>Install Admin App</button>
+        <a href="index.html" class="btn btn-outline-light admin-full-btn">Open Main Website</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-light admin-full-btn">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="admin-content-wrap">
+      <!-- Mobile Header -->
+      <header class="admin-mobile-bar">
+        <button type="button" id="admin-menu-btn" class="admin-menu-btn" aria-label="Open Menu" aria-expanded="false" aria-controls="admin-sidebar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+        <strong class="admin-mobile-title" id="admin-mobile-title">Dashboard</strong>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button type="button" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Light / Dark Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <button type="button" id="admin-mobile-logout" class="btn btn-ghost btn-sm">Log Out</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <!-- Page Title + One-line Helper -->
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title" id="admin-page-title">Dashboard</h1>
+            <p class="admin-helper-text" id="admin-page-helper">
+              See your gym numbers, recent orders, and quick shortcuts in one place.
+            </p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Light / Dark Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            <button type="button" id="admin-refresh-btn" class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Refresh Data</span></button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner (loading / error) -->
+        <div id="admin-status-banner" class="admin-banner" hidden></div>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="page-dashboard" class="admin-page active">
+          <!-- Smart Operational Alerts Strip -->
+          <div id="dashboard-alerts" class="admin-alerts-strip" hidden></div>
+
+          <!-- 6 Summary Cards -->
+          <div class="admin-kpi-grid" id="dashboard-kpi-grid">
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Total Members</span>
+                <span class="admin-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value" id="kpi-total-members">—</strong>
+              <small class="admin-kpi-note">All registered gym accounts</small>
+            </article>
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Active Memberships</span>
+                <span class="admin-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value" id="kpi-active-memberships">—</strong>
+              <small class="admin-kpi-note">Plans valid today</small>
+            </article>
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Expiring in 7 Days</span>
+                <span class="admin-kpi-icon is-warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value admin-warn-text" id="kpi-expiring-7d">—</strong>
+              <small class="admin-kpi-note">Need renewal soon</small>
+            </article>
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Demo Users</span>
+                <span class="admin-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value" id="kpi-demo-users">—</strong>
+              <small class="admin-kpi-note">Free pass &amp; trial visitors</small>
+            </article>
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Orders Today</span>
+                <span class="admin-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value" id="kpi-orders-today">—</strong>
+              <small class="admin-kpi-note">Shop purchases today</small>
+            </article>
+            <article class="card admin-kpi-card">
+              <div class="admin-kpi-head">
+                <span class="admin-kpi-label">Revenue This Month</span>
+                <span class="admin-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              </div>
+              <strong class="admin-kpi-value" id="kpi-revenue-month">—</strong>
+              <small class="admin-kpi-note">Shop &amp; memberships this month</small>
+            </article>
+          </div>
+
+          <!-- Charts Row (Pure SVG) -->
+          <div class="admin-chart-grid">
+            <article class="card admin-panel-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Revenue Per Month</h2>
+                  <p class="admin-helper-text">Monthly total from shop orders and memberships (last 6 months).</p>
+                </div>
+              </div>
+              <div id="chart-revenue" class="admin-chart-box" aria-label="Revenue per month chart"></div>
+            </article>
+
+            <article class="card admin-panel-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>New Members Per Month</h2>
+                  <p class="admin-helper-text">New member sign-ups joined each month (last 6 months).</p>
+                </div>
+              </div>
+              <div id="chart-members" class="admin-chart-box" aria-label="New members per month chart"></div>
+            </article>
+          </div>
+
+          <!-- Shortcuts Grid -->
+          <article class="card admin-panel-card">
+            <div class="admin-card-head">
+              <div>
+                <h2>Quick Shortcuts</h2>
+                <p class="admin-helper-text">Jump straight to any admin tool.</p>
+              </div>
+            </div>
+            <div class="admin-shortcuts-grid" id="dashboard-shortcuts"></div>
+          </article>
+
+          <!-- Recent Orders + Recent Activity -->
+          <div class="admin-chart-grid">
+            <article class="card admin-panel-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Latest Orders</h2>
+                  <p class="admin-helper-text">Most recent shop purchases.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="orders">View All</button>
+              </div>
+              <div class="table-scroll" id="dashboard-recent-orders"></div>
+            </article>
+
+            <article class="card admin-panel-card">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Recent Admin Activity</h2>
+                  <p class="admin-helper-text">Latest actions done by Owner or Staff.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="activity">View Log</button>
+              </div>
+              <div class="table-scroll" id="dashboard-recent-activity"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SHOP MANAGER -->
+        <section id="page-shop" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="shop-search" type="search" class="input" placeholder="Search product name or category..." />
+                <select id="shop-cat-filter" class="input">
+                  <option value="All">All Categories</option>
+                  <option value="Protein & Supplements">Protein &amp; Supplements</option>
+                  <option value="Gym Gear & Essentials">Gym Gear &amp; Essentials</option>
+                </select>
+                <select id="shop-vis-filter" class="input">
+                  <option value="all">All Visibility</option>
+                  <option value="visible">Visible Only</option>
+                  <option value="hidden">Hidden Only</option>
+                </select>
+              </div>
+              <div class="admin-row-actions">
+                <button type="button" id="shop-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+                <button type="button" id="add-product-btn" class="btn btn-primary">+ Add Product</button>
+              </div>
+            </div>
+            <div class="table-scroll" id="shop-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: ORDERS AND BILLS -->
+        <section id="page-orders" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="orders-search" type="search" class="input" placeholder="Search order #, invoice #, item..." />
+                <select id="orders-status-filter" class="input">
+                  <option value="All">All Statuses</option>
+                  <option value="Order Placed">Order Placed</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <input id="orders-date-filter" type="date" class="input" aria-label="Filter by order date" />
+                <input id="orders-customer-filter" type="text" class="input" placeholder="Customer name or email" />
+                <button type="button" id="orders-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <button type="button" id="orders-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+            </div>
+            <div class="table-scroll" id="orders-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: MEMBERSHIP RECORDS -->
+        <section id="page-memberships" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="mem-search" type="search" class="input" placeholder="Search name, email, or phone..." />
+                <select id="mem-status-filter" class="input" aria-label="Filter memberships by status">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="expiring">Expiring in 7 Days</option>
+                  <option value="expired">Expired</option>
+                  <option value="paused">Paused</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <button type="button" id="mem-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <div class="admin-row-actions">
+                <button type="button" id="mem-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+                <button type="button" id="add-membership-btn" class="btn btn-primary">+ Add Membership</button>
+              </div>
+            </div>
+            <div class="table-scroll" id="memberships-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 5: DEMO / TRIAL USERS -->
+        <section id="page-demo-users" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="demo-search" type="search" class="input" placeholder="Search name, email, or phone..." />
+                <select id="demo-status-filter" class="input" aria-label="Filter demo users by status">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="ended">Ended</option>
+                  <option value="converted">Converted to member</option>
+                </select>
+                <button type="button" id="demo-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <div class="admin-row-actions">
+                <button type="button" id="demo-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+                <button type="button" id="add-demo-btn" class="btn btn-primary">+ Add Demo User</button>
+              </div>
+            </div>
+            <div class="table-scroll" id="demo-users-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 6: MEMBERS AND PROFILES -->
+        <section id="page-members" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="members-search" type="search" class="input" placeholder="Search name, email, phone, or ID..." />
+                <select id="members-status-filter" class="input" aria-label="Filter members by account status">
+                  <option value="all">All Accounts</option>
+                  <option value="active">Active Only</option>
+                  <option value="blocked">Blocked Only</option>
+                </select>
+                <button type="button" id="members-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <button type="button" id="members-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+            </div>
+            <div class="table-scroll" id="members-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 7: USER ORDERS AND FAVORITES -->
+        <section id="page-favorites" class="admin-page" hidden>
+          <article class="card admin-panel-card admin-stack-sm">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <label for="fav-user-select" style="font-weight:700; font-size:0.88rem; margin:0;">Pick Member:</label>
+                <select id="fav-user-select" class="input" aria-label="Pick member to view orders and favorites"></select>
+              </div>
+              <div class="admin-row-actions">
+                <button type="button" id="fav-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+                <button type="button" id="fav-open-profile-btn" class="btn btn-outline btn-sm">Open Member Profile</button>
+              </div>
+            </div>
+
+            <div id="fav-user-summary" class="admin-user-banner"></div>
+
+            <div class="admin-tab-bar" role="tablist" aria-label="Member orders and favorites">
+              <button type="button" class="admin-tab-btn active" data-fav-tab="orders" role="tab" aria-selected="true">Orders</button>
+              <button type="button" class="admin-tab-btn" data-fav-tab="favorites" role="tab" aria-selected="false">Favorites / Wishlist</button>
+            </div>
+
+            <div id="fav-panel-orders">
+              <div class="table-scroll" id="fav-orders-table-wrap"></div>
+            </div>
+
+            <div id="fav-panel-favorites" hidden>
+              <div class="admin-fav-add-row">
+                <select id="fav-add-product-select" class="input" aria-label="Pick product to add to favorites"></select>
+                <button type="button" id="fav-add-btn" class="btn btn-primary">+ Add Favorite Item</button>
+              </div>
+              <div class="table-scroll" id="fav-items-table-wrap"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 8: WEBSITE EDITOR -->
+        <section id="page-editor" class="admin-page" hidden>
+          <article class="card admin-panel-card admin-stack-sm">
+            <div class="admin-toolbar">
+              <div class="admin-inline-dropdown">
+                <button type="button" id="ed-more-btn" class="btn btn-outline admin-dd-toggle" aria-expanded="false"><span>Editor Options</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <div id="ed-more-menu" class="admin-inline-menu" hidden>
+                  <button type="button" id="ed-preview-btn" class="admin-menu-item">Preview Website</button>
+                  <button type="button" id="ed-reset-btn" class="admin-menu-item is-danger">Reset to Default</button>
+                </div>
+              </div>
+              <div class="admin-row-actions" style="align-items:center;">
+                <label class="admin-checkbox-row" style="margin:0;">
+                  <input id="ed-live-sync" type="checkbox" checked />
+                  <span>Instant Live Sync</span>
+                </label>
+                <button type="button" id="ed-save-btn" class="btn btn-primary">Save Website Changes</button>
+              </div>
+            </div>
+
+            <form id="website-editor-form" class="admin-stack-sm">
+              <!-- Theme Controls -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Colors &amp; Fonts</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="ed-accent-color">Accent Color</label>
+                    <input id="ed-accent-color" type="color" class="input" style="height:44px; padding:0.25rem;" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-bg-color">Background Color</label>
+                    <input id="ed-bg-color" type="color" class="input" style="height:44px; padding:0.25rem;" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-font-choice">Website Font</label>
+                    <select id="ed-font-choice" class="input">
+                      <option value="oswald">Oswald + Plus Jakarta Sans (Default)</option>
+                      <option value="modern">Modern Clean Sans</option>
+                      <option value="bold">Bold Impact + Clean Sans</option>
+                      <option value="classic">Classic Serif Headings</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Announcement & Section Switches -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Banner &amp; Page Sections</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="admin-checkbox-row">
+                      <input id="ed-ann-enabled" type="checkbox" />
+                      <span>Show Top Announcement Banner</span>
+                    </label>
+                  </div>
+                  <div class="field field-full">
+                    <label for="ed-ann-text">Announcement Text</label>
+                    <input id="ed-ann-text" type="text" class="input" placeholder="e.g. Winter Strength Cycle starts Monday!" />
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:0.75rem;">
+                  <label class="admin-checkbox-row"><input id="ed-sec-programs" type="checkbox" checked /><span>Show Programs Section</span></label>
+                  <label class="admin-checkbox-row"><input id="ed-sec-shop" type="checkbox" checked /><span>Show Shop Section</span></label>
+                  <label class="admin-checkbox-row"><input id="ed-sec-membership" type="checkbox" checked /><span>Show Plans Section</span></label>
+                  <label class="admin-checkbox-row"><input id="ed-sec-contact" type="checkbox" checked /><span>Show Contact &amp; Free Pass</span></label>
+                </div>
+              </div>
+
+              <!-- Hero Banner -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Hero Banner</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="ed-hero-eyebrow">Top Label</label>
+                    <input id="ed-hero-eyebrow" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-hero-title">Main Heading</label>
+                    <input id="ed-hero-title" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-hero-cta">Primary Button Text</label>
+                    <input id="ed-hero-cta" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-hero-image">Hero Background Image Path / URL</label>
+                    <input id="ed-hero-image" type="text" class="input" placeholder="assets/hero-gym.jpg" />
+                  </div>
+                  <div class="field field-full">
+                    <label for="ed-hero-subtext">Hero Subtext</label>
+                    <textarea id="ed-hero-subtext" rows="2" class="input"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Programs List -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Training Programs (6 Cards)</h3>
+                <div id="ed-programs-list" class="admin-stack-sm"></div>
+              </div>
+
+              <!-- Membership Plans -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Membership Plans &amp; Prices</h3>
+                <div id="ed-plans-list" class="admin-stack-sm"></div>
+              </div>
+
+              <!-- Contact Info, Social Links & Footer -->
+              <div class="card" style="padding:1rem; background:var(--bright-snow);">
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Contact Info, Socials &amp; Footer</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="ed-contact-address">Gym Address</label>
+                    <input id="ed-contact-address" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-contact-phone">Phone Number</label>
+                    <input id="ed-contact-phone" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-contact-email">Contact Email</label>
+                    <input id="ed-contact-email" type="email" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-contact-hours">Coaching Desk Hours</label>
+                    <input id="ed-contact-hours" type="text" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="ed-social-ig">Instagram Link (optional)</label>
+                    <input id="ed-social-ig" type="url" class="input" placeholder="https://instagram.com/..." />
+                  </div>
+                  <div class="field">
+                    <label for="ed-social-yt">YouTube Link (optional)</label>
+                    <input id="ed-social-yt" type="url" class="input" placeholder="https://youtube.com/..." />
+                  </div>
+                  <div class="field">
+                    <label for="ed-social-fb">Facebook Link (optional)</label>
+                    <input id="ed-social-fb" type="url" class="input" placeholder="https://facebook.com/..." />
+                  </div>
+                  <div class="field field-full">
+                    <label for="ed-footer-tagline">Footer Description</label>
+                    <input id="ed-footer-tagline" type="text" class="input" />
+                  </div>
+                  <div class="field field-full">
+                    <label for="ed-footer-copy">Footer Copyright Line</label>
+                    <input id="ed-footer-copy" type="text" class="input" />
+                  </div>
+                </div>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <!-- VIEW 9: SETTINGS (Owner Only) -->
+        <section id="page-settings" class="admin-page" hidden>
+          <!-- Business Details on Bills -->
+          <article class="card admin-panel-card admin-stack-sm">
+            <div>
+              <h3 class="admin-heading-sm" style="font-size:1.2rem;">Business Details on Bills</h3>
+              <p class="admin-helper-text" style="margin:0;">Shown on every shop invoice and PDF bill, plus shop tax rate.</p>
+            </div>
+            <form id="settings-business-form" class="admin-stack-sm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="set-biz-name">Business Name</label>
+                  <input id="set-biz-name" type="text" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="set-biz-gst">GST / Tax Number</label>
+                  <input id="set-biz-gst" type="text" class="input" />
+                </div>
+                <div class="field">
+                  <label for="set-biz-phone">Business Phone</label>
+                  <input id="set-biz-phone" type="text" class="input" />
+                </div>
+                <div class="field">
+                  <label for="set-biz-email">Business Email</label>
+                  <input id="set-biz-email" type="email" class="input" />
+                </div>
+                <div class="field">
+                  <label for="set-biz-tax">Shop Tax %</label>
+                  <input id="set-biz-tax" type="number" step="0.1" min="0" max="50" class="input" required />
+                </div>
+                <div class="field field-full">
+                  <label for="set-biz-address">Gym / Billing Address</label>
+                  <input id="set-biz-address" type="text" class="input" />
+                </div>
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" id="set-biz-save-btn" class="btn btn-primary">Save Business Details</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Admin Accounts -->
+          <article class="card admin-panel-card admin-stack-sm">
+            <div>
+              <h3 class="admin-heading-sm" style="font-size:1.2rem;">Admin Accounts</h3>
+              <p class="admin-helper-text" style="margin:0;">Owners have full control. Staff can manage daily gym work but cannot delete records or open Settings.</p>
+            </div>
+            <form id="settings-add-admin-form" class="form-grid" style="align-items:end; background:var(--bright-snow); padding:0.9rem; border-radius:12px; border:1px solid var(--alabaster-grey);">
+              <div class="field">
+                <label for="new-admin-name">Full Name</label>
+                <input id="new-admin-name" type="text" class="input" required placeholder="e.g. Desk Manager" />
+              </div>
+              <div class="field">
+                <label for="new-admin-email">Email</label>
+                <input id="new-admin-email" type="email" class="input" required placeholder="staff@akailift.fit" />
+              </div>
+              <div class="field">
+                <label for="new-admin-password">Password (min 6 chars)</label>
+                <input id="new-admin-password" type="password" class="input" minlength="6" required />
+              </div>
+              <div class="field">
+                <label for="new-admin-role">Role</label>
+                <select id="new-admin-role" class="input">
+                  <option value="staff" selected>Staff</option>
+                  <option value="owner">Owner</option>
+                </select>
+              </div>
+              <div class="field">
+                <button type="submit" id="new-admin-submit-btn" class="btn btn-primary" style="width:100%;">+ Add Admin</button>
+              </div>
+            </form>
+            <div class="table-scroll" id="settings-admins-wrap"></div>
+          </article>
+
+          <!-- Maintenance Mode & System Health -->
+          <article class="card admin-panel-card admin-stack-sm">
+            <div class="admin-toolbar" style="margin-bottom:0;">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.2rem;">Website Maintenance Mode &amp; Health</h3>
+                <p class="admin-helper-text" style="margin:0;">Turn maintenance mode on when doing updates. Visitors see your 503 Maintenance page while this Admin Panel stays open.</p>
+              </div>
+              <div class="admin-row-actions">
+                <span id="set-maint-badge" class="admin-pill-badge badge-green">Live (Online)</span>
+                <button type="button" id="set-maint-toggle-btn" class="btn btn-outline">Enable Maintenance Mode</button>
+              </div>
+            </div>
+            <div id="settings-system-stats" class="admin-streak-boxes"></div>
+          </article>
+
+          <!-- Database Backup -->
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar" style="margin-bottom:0;">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.2rem;">Database Backup</h3>
+                <p class="admin-helper-text" style="margin:0;">Download a safe copy of your entire database (members, orders, products, and settings).</p>
+              </div>
+              <button type="button" id="download-backup-btn" class="btn btn-outline">Download Database Backup</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 10: ACTIVITY LOG -->
+        <section id="page-activity" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="act-search" type="search" class="input" placeholder="Search action, admin email, or details..." />
+                <select id="act-role-filter" class="input" aria-label="Filter activity by role">
+                  <option value="all">All Roles</option>
+                  <option value="owner">Owner Only</option>
+                  <option value="staff">Staff Only</option>
+                </select>
+                <button type="button" id="act-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <button type="button" id="act-export-btn" class="btn btn-outline btn-sm">Export to Excel</button>
+            </div>
+            <div class="table-scroll" id="activity-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 11: EXCEL REPORTS HUB -->
+        <section id="page-reports" class="admin-page" hidden>
+          <div class="admin-reports-grid">
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Orders &amp; Bills Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Shop orders, invoice numbers, shipping addresses, taxes, and payment statuses.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-orders-status" class="input" aria-label="Orders report status">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" id="rep-orders-btn" class="btn btn-primary">Download Orders Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Monthly Revenue Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Month-by-month breakdown of shop sales, membership payments, and total income.</p>
+              </div>
+              <div class="admin-report-actions">
+                <button type="button" id="rep-revenue-btn" class="btn btn-primary">Download Revenue Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Membership Records Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Members, plans, start/end dates, days remaining, and amount paid.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-mem-status" class="input" aria-label="Memberships report status">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active Only</option>
+                  <option value="expiring">Expiring in 7 Days</option>
+                  <option value="expired">Expired Only</option>
+                  <option value="paused">Paused Only</option>
+                  <option value="cancelled">Cancelled Only</option>
+                </select>
+                <button type="button" id="rep-mem-btn" class="btn btn-primary">Download Memberships Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Demo &amp; Trial Visitors Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Trial visitors, contact info, trial end dates, days left, and conversions.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-demo-status" class="input" aria-label="Demo report status">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active Trials</option>
+                  <option value="ended">Ended Trials</option>
+                  <option value="converted">Converted to Member</option>
+                </select>
+                <button type="button" id="rep-demo-btn" class="btn btn-primary">Download Demo Users Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Members &amp; Streaks Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">All registered gym profiles, current and best streaks, check-ins, and account status.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-members-status" class="input" aria-label="Members report status">
+                  <option value="all">All Accounts</option>
+                  <option value="active">Active Only</option>
+                  <option value="blocked">Blocked Only</option>
+                </select>
+                <button type="button" id="rep-members-btn" class="btn btn-primary">Download Members Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Shop Stock &amp; Products Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">All supplements and gear with prices, weight, stock count, and visibility.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-products-cat" class="input" aria-label="Products report category">
+                  <option value="All">All Categories</option>
+                  <option value="Protein & Supplements">Protein &amp; Supplements</option>
+                  <option value="Gym Gear & Essentials">Gym Gear &amp; Essentials</option>
+                </select>
+                <button type="button" id="rep-products-btn" class="btn btn-primary">Download Shop Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Saved Favorites Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Wishlist items saved by gym members across your shop catalog.</p>
+              </div>
+              <div class="admin-report-actions">
+                <button type="button" id="rep-favorites-btn" class="btn btn-primary">Download Favorites Report (.xlsx)</button>
+              </div>
+            </article>
+
+            <article class="card admin-panel-card admin-report-card">
+              <div>
+                <h3 class="admin-heading-sm" style="font-size:1.15rem;">Admin Activity Audit Report</h3>
+                <p class="admin-helper-text" style="margin-bottom:0.75rem;">Full audit log of who changed settings, products, members, or orders.</p>
+              </div>
+              <div class="admin-report-actions">
+                <select id="rep-activity-role" class="input" aria-label="Activity report role">
+                  <option value="all">All Roles</option>
+                  <option value="owner">Owner Only</option>
+                  <option value="staff">Staff Only</option>
+                </select>
+                <button type="button" id="rep-activity-btn" class="btn btn-primary">Download Activity Report (.xlsx)</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 12: FRONT-DESK QUICK CHECK-IN -->
+        <section id="page-checkin" class="admin-page" hidden>
+          <div class="admin-chart-grid">
+            <article class="card admin-panel-card admin-stack-sm">
+              <div>
+                <h2 class="admin-heading-sm" style="font-size:1.2rem;">Quick Member Check-In</h2>
+                <p class="admin-helper-text" style="margin:0;">Type a member's name, email, phone, or Pass ID (e.g. AL-2026-0001) to mark today's attendance and keep their streak alive.</p>
+              </div>
+              <form id="desk-checkin-form" class="admin-toolbar-filters" style="width:100%;">
+                <input id="desk-checkin-input" type="search" class="input" placeholder="Search name, email, phone, or AL-2026-0001..." autocomplete="off" />
+                <button type="submit" id="desk-quick-submit" class="btn btn-primary">Check In Match</button>
+              </form>
+              <div id="desk-checkin-result" class="admin-banner" hidden></div>
+              <div class="table-scroll" id="desk-search-wrap"></div>
+            </article>
+
+            <article class="card admin-panel-card admin-stack-sm">
+              <div class="admin-card-head">
+                <div>
+                  <h2>Today's Check-Ins (<span id="desk-today-count">0</span>)</h2>
+                  <p class="admin-helper-text" style="margin:0;">Members checked in today (<span id="desk-today-date">—</span> IST).</p>
+                </div>
+                <button type="button" id="desk-refresh-btn" class="btn btn-outline btn-sm">Refresh</button>
+              </div>
+              <div class="table-scroll" id="desk-today-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 13: CLASSES & BOOKINGS MANAGER -->
+        <section id="page-classes" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="classes-search" type="search" class="input" placeholder="Search class name, coach, day, or room..." />
+                <select id="classes-cat-filter" class="input" aria-label="Filter classes by category">
+                  <option value="All">All Styles</option>
+                  <option value="Strength">Strength</option>
+                  <option value="HIIT">HIIT</option>
+                  <option value="Combat">Combat</option>
+                  <option value="Mobility">Mobility</option>
+                </select>
+              </div>
+              <button type="button" id="add-class-btn" class="btn btn-primary">+ Add Class</button>
+            </div>
+            <div class="table-scroll" id="classes-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 14: PROMO CODES (COUPONS) -->
+        <section id="page-coupons" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div>
+                <h2 class="admin-heading-sm" style="font-size:1.2rem;">Shop Promo Codes</h2>
+                <p class="admin-helper-text" style="margin:0;">Create discount codes customers can apply in the cart and checkout page.</p>
+              </div>
+              <button type="button" id="add-coupon-btn" class="btn btn-primary">+ Add Promo Code</button>
+            </div>
+            <div class="table-scroll" id="coupons-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 15: CUSTOMER INQUIRIES & FREE PASS LEADS -->
+        <section id="page-inquiries" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="inq-search" type="search" class="input" placeholder="Search name, email, phone, or interest..." />
+                <select id="inq-status-filter" class="input" aria-label="Filter inquiries by status">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="converted">Converted to Demo</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll" id="inquiries-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 16: PRODUCT REVIEWS MODERATION -->
+        <section id="page-reviews" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="rev-search" type="search" class="input" placeholder="Search product, member, or comment..." />
+                <select id="rev-filter" class="input" aria-label="Filter reviews">
+                  <option value="all">All Reviews</option>
+                  <option value="visible">Visible Only</option>
+                  <option value="hidden">Hidden Only</option>
+                  <option value="verified">Verified Buyers Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll" id="reviews-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 17: CUSTOMER SUPPORT TICKETS -->
+        <section id="page-support" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-filters">
+                <input id="sup-admin-search" type="search" class="input" placeholder="Search ticket, email, order..." />
+                <select id="sup-admin-status" class="input" aria-label="Filter support tickets by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" id="sup-admin-counts"></div>
+            </div>
+            <div class="table-scroll" id="support-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- Defensive fallback container -->
+        <section id="page-placeholder" class="admin-page" hidden>
+          <article class="card admin-panel-card">
+            <h2 id="placeholder-title">Coming Next</h2>
+            <p class="admin-helper-text" id="placeholder-desc">This page will be enabled in the next phase.</p>
+            <button type="button" class="btn btn-primary" data-goto="dashboard">Back to Dashboard</button>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <button type="button" class="modal-close" id="product-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="product-modal-title" class="admin-heading-sm">Add Product</h3>
+      <p class="admin-helper-text">Save product details below. Visible items appear in the live Shop right away.</p>
+
+      <div id="product-form-error" class="form-error" role="alert"></div>
+      <form id="product-form" class="admin-stack-sm">
+        <input type="hidden" id="prod-id" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="prod-name">Product Name</label>
+            <input id="prod-name" type="text" class="input" placeholder="e.g. Whey Protein Isolate" required />
+          </div>
+          <div class="field">
+            <label for="prod-category">Category</label>
+            <input id="prod-category" type="text" class="input" list="prod-category-list" required />
+            <datalist id="prod-category-list">
+              <option value="Protein & Supplements"></option>
+              <option value="Gym Gear & Essentials"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="prod-price">Price (₹)</label>
+            <input id="prod-price" type="number" step="0.01" min="0" class="input" required />
+          </div>
+          <div class="field">
+            <label for="prod-weight">Weight (grams)</label>
+            <input id="prod-weight" type="number" step="1" min="0" class="input" value="500" />
+          </div>
+          <div class="field">
+            <label for="prod-stock">Stock</label>
+            <input id="prod-stock" type="number" step="1" min="0" class="input" value="25" required />
+          </div>
+          <div class="field">
+            <label for="prod-popularity">Popularity (0–100)</label>
+            <input id="prod-popularity" type="number" min="0" max="100" class="input" value="60" />
+          </div>
+          <div class="field">
+            <label for="prod-badge">Badge Label</label>
+            <input id="prod-badge" type="text" class="input" placeholder="e.g. Best Seller" />
+          </div>
+          <div class="field field-full">
+            <label for="prod-image">Image Path or URL</label>
+            <input id="prod-image" type="text" class="input" list="prod-image-presets" placeholder="assets/products/whey-isolate.jpg" />
+            <datalist id="prod-image-presets">
+              <option value="assets/products/whey-isolate.jpg"></option>
+              <option value="assets/products/creatine-tub.jpg"></option>
+              <option value="assets/products/preworkout-jar.jpg"></option>
+              <option value="assets/products/hydration-eaa.jpg"></option>
+              <option value="assets/products/lifting-belt.jpg"></option>
+              <option value="assets/products/wrist-wraps.jpg"></option>
+              <option value="assets/products/steel-shaker.jpg"></option>
+              <option value="assets/products/jump-rope-chalk.jpg"></option>
+            </datalist>
+          </div>
+          <div class="field field-full">
+            <label for="prod-variants">Options / Variants (comma separated)</label>
+            <input id="prod-variants" type="text" class="input" placeholder="Chocolate, Vanilla, Unflavored" />
+          </div>
+          <div class="field field-full">
+            <label for="prod-description">Short Description</label>
+            <textarea id="prod-description" rows="2" class="input" placeholder="Brief summary shown on the shop card"></textarea>
+          </div>
+          <div class="field field-full">
+            <label class="admin-checkbox-row">
+              <input id="prod-visible" type="checkbox" checked />
+              <span>Show this product on the live Shop page</span>
+            </label>
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="product-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="product-save-btn" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Details & Printable Bill Modal -->
+  <div id="bill-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="bill-modal-title">
+      <button type="button" class="modal-close" id="bill-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <div id="printable-bill-sheet" class="admin-bill-sheet">
+        <div class="bill-head-bar">
+          <div class="bill-brand-row">
+            <span class="brand-mark" aria-hidden="true">赤</span>
+            <div>
+              <strong id="bill-biz-name">AKAI LIFT</strong>
+              <small id="bill-biz-meta">420 Forge District Blvd, Suite 100</small>
+            </div>
+          </div>
+          <div class="bill-meta-right">
+            <strong id="bill-modal-title">TAX INVOICE</strong>
+            <div id="bill-inv-no">INV-2026-0000</div>
+            <small id="bill-ord-code">ORD-2026-0000</small>
+          </div>
+        </div>
+
+        <div class="bill-info-grid">
+          <div class="bill-info-box">
+            <small>CUSTOMER</small>
+            <strong id="bill-cust-name">—</strong>
+            <div id="bill-cust-email">—</div>
+            <div id="bill-cust-phone">—</div>
+            <div id="bill-cust-addr">—</div>
+          </div>
+          <div class="bill-info-box">
+            <small>ORDER INFO</small>
+            <div id="bill-date-row">Date: —</div>
+            <div id="bill-status-row">Status: —</div>
+            <div id="bill-pay-row">Payment: —</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Option</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="bill-items-body"></tbody>
+          </table>
+        </div>
+
+        <div class="bill-totals" id="bill-totals-box"></div>
+      </div>
+
+      <div class="admin-bill-controls no-print">
+        <div class="admin-bill-status-row">
+          <label for="bill-status-select">Order Status</label>
+          <select id="bill-status-select" class="input">
+            <option value="Order Placed">Order Placed</option>
+            <option value="Packed">Packed</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <label for="bill-pay-select">Payment</label>
+          <select id="bill-pay-select" class="input">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Refunded">Refunded</option>
+          </select>
+          <button type="button" id="bill-save-status-btn" class="btn btn-primary btn-sm">Update Status</button>
+        </div>
+
+        <div class="admin-inline-dropdown">
+          <button type="button" id="bill-actions-btn" class="btn btn-primary admin-dd-toggle" aria-expanded="false"><span>Bill Actions</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div id="bill-actions-menu" class="admin-inline-menu" hidden>
+            <button type="button" id="bill-print-btn" class="admin-menu-item">Print Bill</button>
+            <a id="bill-pdf-link" href="#" class="admin-menu-item" download>Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Membership Modal -->
+  <div id="membership-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="membership-modal-title">
+      <button type="button" class="modal-close" id="membership-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="membership-modal-title" class="admin-heading-sm">Add Membership</h3>
+      <p id="membership-modal-desc" class="admin-helper-text">Record a new paid gym membership or update an existing member's plan and dates.</p>
+
+      <div id="membership-form-error" class="form-error" role="alert"></div>
+      <form id="membership-form" class="admin-stack-sm">
+        <input type="hidden" id="mem-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="mem-name">Member Name</label>
+            <input id="mem-name" type="text" class="input" required placeholder="e.g. Rohan Sharma" />
+          </div>
+          <div class="field">
+            <label for="mem-email">Email</label>
+            <input id="mem-email" type="email" class="input" required placeholder="rohan@example.com" />
+          </div>
+          <div class="field">
+            <label for="mem-phone">Phone</label>
+            <input id="mem-phone" type="text" class="input" placeholder="+91 98..." />
+          </div>
+          <div class="field">
+            <label for="mem-plan">Plan</label>
+            <select id="mem-plan" class="input">
+              <option value="essential">Essential</option>
+              <option value="performance" selected>Performance</option>
+              <option value="elite">Elite All-Access</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mem-cycle">Billing Cycle</label>
+            <select id="mem-cycle" class="input">
+              <option value="monthly">Monthly (30 days)</option>
+              <option value="annual">Annual (365 days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mem-amount">Amount Paid (₹)</label>
+            <input id="mem-amount" type="number" step="0.01" min="0" class="input" required />
+          </div>
+          <div class="field">
+            <label for="mem-start">Start Date</label>
+            <input id="mem-start" type="date" class="input" required />
+          </div>
+          <div class="field">
+            <label for="mem-end">End Date (auto-calculated if blank)</label>
+            <input id="mem-end" type="date" class="input" />
+          </div>
+          <div class="field field-full" id="mem-status-field" hidden>
+            <label for="mem-status">Membership Status</label>
+            <select id="mem-status" class="input">
+              <option value="active">Active</option>
+              <option value="paused">Paused</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="membership-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="membership-save-btn" class="btn btn-primary">Save Membership</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Extend / Renew Membership Modal -->
+  <div id="extend-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="extend-modal-title">
+      <button type="button" class="modal-close" id="extend-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="extend-modal-title" class="admin-heading-sm">Extend Membership</h3>
+      <p id="extend-modal-desc" class="admin-helper-text">Add extra days or renew the plan.</p>
+      <div id="extend-form-error" class="form-error" role="alert"></div>
+      <form id="extend-form" class="admin-stack-sm">
+        <input type="hidden" id="extend-mem-id" />
+        <input type="hidden" id="extend-mode" value="extend" />
+        <div class="field" id="extend-days-field">
+          <label for="extend-days">Extra Days to Add</label>
+          <input id="extend-days" type="number" min="1" max="730" value="30" class="input" />
+        </div>
+        <div id="renew-fields" hidden class="admin-stack-sm">
+          <div class="field">
+            <label for="renew-plan">Plan</label>
+            <select id="renew-plan" class="input">
+              <option value="essential">Essential</option>
+              <option value="performance">Performance</option>
+              <option value="elite">Elite Coaching</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="renew-cycle">Billing Cycle</label>
+            <select id="renew-cycle" class="input">
+              <option value="monthly">Monthly (+30 days)</option>
+              <option value="annual">Annual (+365 days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="renew-amount">Renewal Payment (₹)</label>
+            <input id="renew-amount" type="number" step="0.01" min="0" class="input" />
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="extend-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="extend-save-btn" class="btn btn-primary">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Demo User Modal -->
+  <div id="demo-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <button type="button" class="modal-close" id="demo-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="demo-modal-title" class="admin-heading-sm">Add Demo User</h3>
+      <p class="admin-helper-text">Log a walk-in or free-trial visitor so you can track when their trial ends.</p>
+
+      <div id="demo-form-error" class="form-error" role="alert"></div>
+      <form id="demo-form" class="admin-stack-sm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="demo-name">Visitor Name</label>
+            <input id="demo-name" type="text" class="input" required placeholder="e.g. Priya Verma" />
+          </div>
+          <div class="field">
+            <label for="demo-email">Email</label>
+            <input id="demo-email" type="email" class="input" placeholder="priya@example.com" />
+          </div>
+          <div class="field">
+            <label for="demo-phone">Phone</label>
+            <input id="demo-phone" type="text" class="input" placeholder="+91 98..." />
+          </div>
+          <div class="field">
+            <label for="demo-start">Demo Start Date</label>
+            <input id="demo-start" type="date" class="input" />
+          </div>
+          <div class="field">
+            <label for="demo-end">Demo End Date</label>
+            <input id="demo-end" type="date" class="input" />
+          </div>
+          <div class="field field-full">
+            <label for="demo-notes">Notes (optional)</label>
+            <input id="demo-notes" type="text" class="input" placeholder="Interested in Performance plan / morning batch" />
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="demo-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="demo-save-btn" class="btn btn-primary">Save Demo User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Convert Demo User to Member Modal -->
+  <div id="convert-demo-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="convert-modal-title">
+      <button type="button" class="modal-close" id="convert-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="convert-modal-title" class="admin-heading-sm">Convert to Member</h3>
+      <p id="convert-modal-desc" class="admin-helper-text">Turn this trial visitor into an active member in Membership Records.</p>
+
+      <div id="convert-form-error" class="form-error" role="alert"></div>
+      <form id="convert-demo-form" class="admin-stack-sm">
+        <input type="hidden" id="convert-demo-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="convert-email">Member Email</label>
+            <input id="convert-email" type="email" class="input" required />
+          </div>
+          <div class="field">
+            <label for="convert-phone">Phone</label>
+            <input id="convert-phone" type="text" class="input" />
+          </div>
+          <div class="field">
+            <label for="convert-plan">Plan</label>
+            <select id="convert-plan" class="input">
+              <option value="essential">Essential</option>
+              <option value="performance" selected>Performance</option>
+              <option value="elite">Elite Coaching</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="convert-cycle">Billing Cycle</label>
+            <select id="convert-cycle" class="input">
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="convert-amount">Amount Paid (USD)</label>
+            <input id="convert-amount" type="number" step="0.01" min="0" class="input" required />
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="convert-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="convert-save-btn" class="btn btn-primary">Convert to Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Member Profile & Streak Detail Modal -->
+  <div id="member-detail-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-xl" role="dialog" aria-modal="true" aria-labelledby="md-modal-title">
+      <button type="button" class="modal-close" id="md-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+
+      <div class="admin-md-header">
+        <div id="md-avatar" class="admin-user-avatar" style="width:52px;height:52px;font-size:1.1rem;">IF</div>
+        <div style="min-width:0;flex:1;">
+          <h3 id="md-modal-title" class="admin-heading-sm" style="margin:0;">Member Profile</h3>
+          <p id="md-subtitle" class="admin-helper-text" style="margin:0.15rem 0 0;"></p>
+        </div>
+        <span id="md-status-badge" class="admin-pill-badge badge-green">Active</span>
+      </div>
+
+      <div class="admin-tab-bar" role="tablist" aria-label="Member profile sections" style="margin:0.9rem 0;">
+        <button type="button" class="admin-tab-btn active" data-md-tab="profile">Profile &amp; Notes</button>
+        <button type="button" class="admin-tab-btn" data-md-tab="streak">Streak Controls</button>
+      </div>
+
+      <div id="md-form-error" class="form-error" role="alert"></div>
+
+      <!-- Modal Tab 1: Edit Profile & Account Actions -->
+      <div id="md-panel-profile">
+        <div id="md-membership-strip" class="admin-user-banner" style="margin-bottom:0.9rem;"></div>
+        <form id="md-profile-form" class="admin-stack-sm">
+          <input type="hidden" id="md-user-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="md-name">Full Name</label>
+              <input id="md-name" type="text" class="input" required />
+            </div>
+            <div class="field">
+              <label for="md-email">Email</label>
+              <input id="md-email" type="email" class="input" required />
+            </div>
+            <div class="field">
+              <label for="md-phone">Phone</label>
+              <input id="md-phone" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="md-avatar-url">Photo URL (optional)</label>
+              <input id="md-avatar-url" type="text" class="input" placeholder="https://... or assets/..." />
+            </div>
+            <div class="field">
+              <label for="md-plan">Plan</label>
+              <select id="md-plan" class="input">
+                <option value="essential">Essential</option>
+                <option value="performance">Performance</option>
+                <option value="elite">Elite All-Access</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="md-cycle">Billing Cycle</label>
+              <select id="md-cycle" class="input">
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annual</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="md-goal">Fitness Goal</label>
+              <input id="md-goal" type="text" class="input" />
+            </div>
+            <div class="field">
+              <label for="md-level">Experience Level</label>
+              <select id="md-level" class="input">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="md-age">Age</label>
+              <input id="md-age" type="number" min="12" max="100" class="input" />
+            </div>
+            <div class="field">
+              <label for="md-height">Height (cm)</label>
+              <input id="md-height" type="number" step="0.5" min="80" max="260" class="input" />
+            </div>
+            <div class="field">
+              <label for="md-weight">Weight (kg)</label>
+              <input id="md-weight" type="number" step="0.1" min="25" max="300" class="input" />
+            </div>
+            <div class="field">
+              <label for="md-target-weight">Target Weight (kg)</label>
+              <input id="md-target-weight" type="number" step="0.1" min="25" max="300" class="input" />
+            </div>
+            <div class="field field-full">
+              <label for="md-emergency">Emergency Contact</label>
+              <input id="md-emergency" type="text" class="input" />
+            </div>
+            <div class="field field-full">
+              <label for="md-bio">Member Bio</label>
+              <textarea id="md-bio" rows="2" class="input"></textarea>
+            </div>
+            <div class="field field-full">
+              <label for="md-notes">Admin Notes (private to staff/owner)</label>
+              <textarea id="md-notes" rows="2" class="input" placeholder="Injury notes, locker info, coaching notes..."></textarea>
+            </div>
+          </div>
+
+          <div class="admin-md-footer">
+            <div class="admin-inline-dropdown">
+              <button type="button" id="md-actions-btn" class="btn btn-outline btn-sm admin-dd-toggle" aria-expanded="false"><span>Member Actions</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div id="md-actions-menu" class="admin-inline-menu" hidden>
+                <a id="md-export-json-btn" href="#" class="admin-menu-item" download>Download Data (JSON)</a>
+                <button type="button" id="md-reset-profile-btn" class="admin-menu-item">Reset Profile</button>
+                <button type="button" id="md-block-btn" class="admin-menu-item is-danger">Block User</button>
+              </div>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" id="md-cancel-btn" class="btn btn-outline">Close</button>
+              <button type="submit" id="md-save-btn" class="btn btn-primary">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Tab 2: Streak Controls & History -->
+      <div id="md-panel-streak" hidden>
+        <div class="admin-streak-boxes">
+          <div class="admin-streak-box">
+            <span>Current Streak</span>
+            <strong id="md-streak-current">0 days</strong>
+          </div>
+          <div class="admin-streak-box">
+            <span>Longest Streak</span>
+            <strong id="md-streak-longest">0 days</strong>
+          </div>
+          <div class="admin-streak-box">
+            <span>Total Days</span>
+            <strong id="md-streak-total">0</strong>
+          </div>
+          <div class="admin-streak-box">
+            <span>Last Check-In</span>
+            <strong id="md-streak-last">None</strong>
+          </div>
+        </div>
+
+        <div class="admin-streak-controls">
+          <div class="admin-streak-action-row">
+            <label for="md-checkin-date" style="font-weight:700;font-size:0.86rem;">Add Check-In Date:</label>
+            <input id="md-checkin-date" type="date" class="input" />
+            <button type="button" id="md-add-checkin-btn" class="btn btn-primary btn-sm">+ Add Check-In</button>
+          </div>
+          <div class="admin-streak-action-row">
+            <label for="md-fix-streak-val" style="font-weight:700;font-size:0.86rem;">Fix Streak Days:</label>
+            <input id="md-fix-streak-val" type="number" min="0" max="365" value="0" class="input" />
+            <button type="button" id="md-fix-streak-btn" class="btn btn-outline btn-sm">Apply Streak Fix</button>
+            <button type="button" id="md-reset-streak-btn" class="btn btn-danger btn-sm">Reset Streak</button>
+          </div>
+        </div>
+
+        <h4 class="admin-heading-sm" style="margin:1rem 0 0.5rem;">Check-In History</h4>
+        <div class="table-scroll" id="md-checkins-wrap" style="max-height:240px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Class Modal -->
+  <div id="class-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="class-modal-title">
+      <button type="button" class="modal-close" id="class-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="class-modal-title" class="admin-heading-sm">Add Class</h3>
+      <p class="admin-helper-text">Updates appear immediately on the public schedule and member booking page.</p>
+      <div id="class-form-error" class="form-error" role="alert"></div>
+      <form id="class-form" class="admin-stack-sm">
+        <input type="hidden" id="cls-id" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="cls-title">Class Name</label>
+            <input id="cls-title" type="text" class="input" required placeholder="e.g. Heavy Barbell Foundations" />
+          </div>
+          <div class="field">
+            <label for="cls-category">Style / Category</label>
+            <select id="cls-category" class="input">
+              <option value="Strength">Strength</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Combat">Combat</option>
+              <option value="Mobility">Mobility</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cls-day">Day of Week</label>
+            <select id="cls-day" class="input">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cls-time">Start Time</label>
+            <input id="cls-time" type="text" class="input" required placeholder="07:00 AM" />
+          </div>
+          <div class="field">
+            <label for="cls-duration">Duration</label>
+            <input id="cls-duration" type="text" class="input" required value="50 min" />
+          </div>
+          <div class="field">
+            <label for="cls-coach">Coach Name</label>
+            <input id="cls-coach" type="text" class="input" required placeholder="Marcus Vance" />
+          </div>
+          <div class="field">
+            <label for="cls-capacity">Max Spots</label>
+            <input id="cls-capacity" type="number" min="1" max="200" class="input" required value="16" />
+          </div>
+          <div class="field field-full">
+            <label for="cls-location">Room / Zone</label>
+            <input id="cls-location" type="text" class="input" required placeholder="Main Barbell Floor" />
+          </div>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="class-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="class-save-btn" class="btn btn-primary">Save Class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Class Attendee Roster Modal -->
+  <div id="class-roster-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-modal-wide" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title">
+      <button type="button" class="modal-close" id="roster-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="roster-modal-title" class="admin-heading-sm">Booked Members</h3>
+      <p id="roster-modal-sub" class="admin-helper-text"></p>
+      <div class="table-scroll" id="roster-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Promo Code Modal -->
+  <div id="coupon-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title">
+      <button type="button" class="modal-close" id="coupon-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="coupon-modal-title" class="admin-heading-sm">Add Promo Code</h3>
+      <p class="admin-helper-text">Set percentage or flat ₹ discounts for the checkout page.</p>
+      <div id="coupon-form-error" class="form-error" role="alert"></div>
+      <form id="coupon-form" class="admin-stack-sm">
+        <input type="hidden" id="cpn-mode" value="add" />
+        <div class="field">
+          <label for="cpn-code">Code (letters &amp; numbers)</label>
+          <input id="cpn-code" type="text" class="input" required placeholder="e.g. SUMMER15" style="text-transform:uppercase;" />
+        </div>
+        <div class="field">
+          <label for="cpn-title">Short Label</label>
+          <input id="cpn-title" type="text" class="input" required placeholder="e.g. 15% Off Entire Store" />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cpn-type">Discount Type</label>
+            <select id="cpn-type" class="input">
+              <option value="percent">Percent (%)</option>
+              <option value="flat">Flat Amount (₹)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cpn-value">Discount Value</label>
+            <input id="cpn-value" type="number" step="0.01" min="1" class="input" required value="10" />
+          </div>
+          <div class="field">
+            <label for="cpn-min">Min Order (₹)</label>
+            <input id="cpn-min" type="number" step="1" min="0" class="input" value="0" />
+          </div>
+          <div class="field">
+            <label for="cpn-cat">Category Limit (optional)</label>
+            <select id="cpn-cat" class="input">
+              <option value="">All Products</option>
+              <option value="Protein & Supplements">Protein &amp; Supplements</option>
+              <option value="Gym Gear & Essentials">Gym Gear &amp; Essentials</option>
+            </select>
+          </div>
+        </div>
+        <label class="admin-check-row" style="padding:0.25rem 0;">
+          <input id="cpn-active" type="checkbox" checked />
+          <span>Active (ready to use at checkout)</span>
+        </label>
+        <div class="admin-confirm-actions">
+          <button type="button" id="coupon-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="coupon-save-btn" class="btn btn-primary">Save Promo Code</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inquiry Note & Status Modal -->
+  <div id="inquiry-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="inq-modal-title">
+      <button type="button" class="modal-close" id="inq-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="inq-modal-title" class="admin-heading-sm">Manage Inquiry</h3>
+      <p id="inq-modal-meta" class="admin-helper-text"></p>
+      <form id="inquiry-form" class="admin-stack-sm">
+        <input type="hidden" id="inq-id" />
+        <div class="field">
+          <label for="inq-status">Lead Status</label>
+          <select id="inq-status" class="input">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="converted">Converted to Demo</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inq-note">Front-Desk Follow-Up Note</label>
+          <textarea id="inq-note" rows="3" class="input" placeholder="Called at 4 PM, scheduled gym tour..."></textarea>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="inq-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Reply Modal -->
+  <div id="review-reply-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="rev-modal-title">
+      <button type="button" class="modal-close" id="rev-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="rev-modal-title" class="admin-heading-sm">Reply to Customer Review</h3>
+      <p id="rev-modal-meta" class="admin-helper-text"></p>
+      <form id="review-reply-form" class="admin-stack-sm">
+        <input type="hidden" id="rev-id" />
+        <input type="hidden" id="rev-hidden-flag" value="0" />
+        <div class="field">
+          <label for="rev-reply-text">Official Store Reply (shown on product page)</label>
+          <textarea id="rev-reply-text" rows="3" class="input" placeholder="Thanks for training with AKAI LIFT!"></textarea>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="rev-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Support Ticket Reply Modal -->
+  <div id="support-reply-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="sup-admin-modal-title" style="max-width:520px;">
+      <button type="button" class="modal-close" id="sup-admin-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="sup-admin-modal-title" class="admin-heading-sm">Reply to Support Ticket</h3>
+      <p id="sup-admin-modal-meta" class="admin-helper-text"></p>
+      <div id="sup-admin-ticket-msg" style="padding:0.75rem; border-radius:10px; background:var(--bg-primary); border:1px solid var(--border-subtle); font-size:0.88rem; margin-bottom:0.85rem;"></div>
+      <form id="support-reply-form" class="admin-stack-sm">
+        <input type="hidden" id="sup-admin-code" />
+        <div class="field">
+          <label for="sup-admin-reply-status">Ticket Status</label>
+          <select id="sup-admin-reply-status" class="input">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sup-admin-reply-text">Official Reply (visible to customer in Profile)</label>
+          <textarea id="sup-admin-reply-text" rows="3" class="input" placeholder="Hi! We checked your order and..."></textarea>
+        </div>
+        <div class="admin-confirm-actions">
+          <button type="button" id="sup-admin-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Reply &amp; Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Phone / Tablet App Guide Modal -->
+  <div id="phone-app-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="phone-app-title" style="max-width:500px;">
+      <button type="button" class="modal-close" id="phone-app-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3 id="phone-app-title" class="admin-heading-sm">Open Admin App on Phone or Tablet</h3>
+      <p class="admin-helper-text">Use your phone or tablet on the same Wi-Fi to run the gym as a separate app from the main website.</p>
+      <div class="admin-stack-sm">
+        <div class="field">
+          <label for="phone-app-url">Your Phone / Tablet Wi-Fi Link</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input id="phone-app-url" type="text" class="input" readonly value="Loading..." />
+            <button type="button" id="phone-app-copy-btn" class="btn btn-primary btn-sm">Copy</button>
+          </div>
+        </div>
+        <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:10px; padding:0.85rem; font-size:0.86rem; color:var(--text-primary); display:grid; gap:0.45rem;">
+          <div><strong>1. Connect to Same Wi-Fi:</strong> Make sure your phone and this computer are on the same Wi-Fi network.</div>
+          <div><strong>2. iPhone / iPad (Safari):</strong> Open the link above, tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong>.</div>
+          <div><strong>3. Android (Chrome):</strong> Open the link above, tap <strong>Menu (⋮)</strong>, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div>
+          <div style="color:var(--text-muted); font-size:0.8rem;">If Windows asks about Python Firewall access on your Wi-Fi network, click <strong>Allow access (Private networks)</strong>.</div>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" id="phone-app-done-btn" class="btn btn-outline">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Confirmation Dialog ("Are you sure?") -->
+  <div id="admin-confirm-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card admin-confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title" class="admin-heading-sm">Are you sure?</h3>
+      <p id="confirm-message" class="admin-helper-text"></p>
+      <div class="admin-confirm-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Yes, Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-toasts" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/custom-select.js" defer></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

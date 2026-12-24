@@ -1,0 +1,17 @@
+# Secrets & local configuration
+config.json
+.env
+.env.*
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local workspace agent/tooling & Windows launcher scripts
+.agent/
+*.bat

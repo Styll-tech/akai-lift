@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payout &amp; Checkout — AKAI LIFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>try{if(sessionStorage.getItem("ironforge_navigating")==="1"){document.documentElement.classList.add("is-slide-entering");}if(localStorage.getItem("ironforge_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(_){}</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">赤</span>
+        <span class="brand-stack"><span>AKAI<em>LIFT</em></span><span class="brand-jp-sub" aria-hidden="true">赤リフト</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#programs">Programs</a></li>
+          <li><a href="index.html#shop">Shop</a></li>
+          <li><a href="index.html#membership">Membership</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Light / Dark Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <div id="nav-auth-slot" class="nav-actions">
+          <a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Log In</a>
+          <a href="auth.html?mode=signup" class="btn btn-primary btn-sm">Join Now</a>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:2rem;">
+        <div>
+          <span class="eyebrow" id="co-page-eyebrow">Secure Payout</span>
+          <h1 class="section-title" id="co-page-title">Shop Checkout &amp; Payment</h1>
+          <p class="section-subtitle" id="co-page-subtitle">Choose delivery or free club pickup and complete your order with Card, UPI, Digital Wallet, or Cash on Delivery.</p>
+        </div>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="checkout-empty" class="card" style="display:none; text-align:center; padding:3rem 1.5rem;">
+        <div style="display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:16px; background:var(--accent-soft); color:var(--accent); margin:0 auto 0.85rem;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h3>Your cart is currently empty</h3>
+        <p style="margin-bottom:1.5rem;">Browse our whey protein, creatine, and heavy-duty lifting gear before checking out.</p>
+        <a href="index.html#shop" class="btn btn-primary">Explore Gym Shop →</a>
+      </div>
+
+      <!-- Checkout Form + Summary -->
+      <div id="checkout-workspace" class="checkout-grid">
+        <form class="card" id="checkout-form">
+          <span class="eyebrow" id="co-step1-eyebrow">Step 1 · Delivery Details</span>
+          <h3 id="co-step1-title" style="margin:0 0 1rem;">Contact &amp; Shipping</h3>
+
+          <div class="form-grid" style="margin-bottom:1.5rem;">
+            <div class="field">
+              <label for="co-name">Full Name</label>
+              <input id="co-name" type="text" class="input" placeholder="Alex Mercer" required />
+            </div>
+            <div class="field">
+              <label for="co-email">Email Address (for receipt)</label>
+              <input id="co-email" type="email" class="input" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="co-phone">Phone Number</label>
+              <input id="co-phone" type="tel" class="input" placeholder="98765 43210" required />
+            </div>
+            <div class="field" id="co-delivery-field">
+              <label for="co-delivery-mode">Fulfillment Option</label>
+              <select id="co-delivery-mode" class="input">
+                <option value="delivery">Standard Delivery (₹99, Free over ₹1,999)</option>
+                <option value="pickup">Club Desk Pickup (Free — 420 Forge District Blvd)</option>
+              </select>
+            </div>
+            <div class="field field-full" id="co-address-wrap">
+              <label for="co-address">Delivery Address</label>
+              <input id="co-address" type="text" class="input" placeholder="Street, Apartment, City, ZIP" required />
+            </div>
+          </div>
+
+          <span class="eyebrow">Step 2 · Mode of Payment</span>
+          <h3 style="margin:0 0 0.85rem;">Select Payment Method</h3>
+          <div id="checkout-demo-notice" style="background:rgba(186,24,27,0.08); border:1px solid rgba(186,24,27,0.28); color:var(--text-primary); border-radius:10px; padding:0.75rem 0.95rem; font-size:0.88rem; font-weight:600; margin-bottom:1rem;">
+            Portfolio demo. No real payments. Do not enter real card details.
+          </div>
+
+          <div class="payment-method-grid" id="payment-methods">
+            <button type="button" class="payment-option-btn active" data-method="card">
+              <strong>💳 Credit / Debit Card</strong>
+              <span>Visa, Mastercard, RuPay, Amex</span>
+            </button>
+            <button type="button" class="payment-option-btn" data-method="upi">
+              <strong>📱 UPI / Instant QR</strong>
+              <span>GPay, PhonePe, Paytm, BHIM</span>
+            </button>
+            <button type="button" class="payment-option-btn" data-method="wallet">
+              <strong>🏦 Wallet / Net Banking</strong>
+              <span>Apple Pay, Google Pay, Banks</span>
+            </button>
+            <button type="button" class="payment-option-btn" data-method="cod">
+              <strong>💵 Cash / Pay at Gym Desk</strong>
+              <span>Pay on delivery or club pickup</span>
+            </button>
+          </div>
+
+          <!-- Card Panel -->
+          <div class="payment-panel active" id="pay-panel-card">
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="card-holder">Name on Card</label>
+                <input id="card-holder" type="text" class="input" value="DEMO MEMBER" readonly />
+              </div>
+              <div class="field field-full">
+                <label for="card-number">Card Number</label>
+                <input id="card-number" type="text" inputmode="numeric" maxlength="19" class="input" value="4242 4242 4242 4242" readonly />
+              </div>
+              <div class="field">
+                <label for="card-expiry">Expiry (MM/YY)</label>
+                <input id="card-expiry" type="text" maxlength="5" class="input" value="12/30" readonly />
+              </div>
+              <div class="field">
+                <label for="card-cvv">CVV</label>
+                <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" class="input" value="123" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI Panel -->
+          <div class="payment-panel" id="pay-panel-upi">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem;">
+              <div style="background:#fff; padding:0.5rem; border-radius:10px; border:1px solid var(--alabaster-grey);" id="upi-qr-box"></div>
+              <div style="flex:1; min-width:200px;">
+                <div class="field">
+                  <label for="upi-id">Enter UPI ID</label>
+                  <input id="upi-id" type="text" class="input" placeholder="yourname@okaxis" />
+                </div>
+                <small style="color:var(--iron-grey); display:block; margin-top:0.45rem;">Scan the QR code in any UPI app or enter your UPI ID for instant approval.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wallet / Net Banking Panel -->
+          <div class="payment-panel" id="pay-panel-wallet">
+            <div class="field">
+              <label for="wallet-provider">Choose Digital Wallet or Bank</label>
+              <select id="wallet-provider" class="input">
+                <option value="Google Pay Express">Google Pay Express</option>
+                <option value="Apple Pay">Apple Pay</option>
+                <option value="PayPal Wallet">PayPal Wallet</option>
+                <option value="HDFC / Major NetBanking">Net Banking (Instant Transfer)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cash / Desk Pay Panel -->
+          <div class="payment-panel" id="pay-panel-cod">
+            <p style="margin:0; font-size:0.9rem; color:var(--iron-grey);">
+              Pay via cash, UPI, or card when your order arrives—or settle directly at the AKAI LIFT Front Desk during your next workout. Shipping is waived for Desk Pickup &amp; COD.
+            </p>
+          </div>
+
+          <div id="checkout-error" class="form-error" role="alert"></div>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-lg" style="width:100%;">
+            Pay &amp; Confirm Order
+          </button>
+        </form>
+
+        <!-- Dark Order Summary Sidebar -->
+        <aside class="calc-results" style="gap:1.25rem;">
+          <div>
+            <span class="tag tag-accent" id="co-summary-eyebrow">Order Summary</span>
+            <h3 id="co-summary-title" style="margin:0.8rem 0 0.85rem; color:#ffffff;">Items in Your Cart</h3>
+
+            <div id="co-shipping-progress" class="shipping-progress-box shipping-progress-dark">
+              <div class="shipping-progress-head">
+                <span id="co-ship-msg">Add ₹1,999.00 more for FREE delivery</span>
+                <strong id="co-ship-pct">0%</strong>
+              </div>
+              <div class="shipping-progress-track">
+                <div class="shipping-progress-fill" id="co-ship-fill" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div id="co-bundle-badge" class="combo-deal-badge combo-badge-dark" style="display:none;"></div>
+
+            <div id="co-items-list" style="display:grid; gap:0.75rem; margin-bottom:1.15rem;"></div>
+
+            <div style="display:grid; gap:0.4rem; margin-bottom:1rem;">
+              <div style="display:flex; gap:0.5rem;">
+                <input id="co-promo" type="text" class="input" placeholder="Coupon (EVE10, FIRST200, PRO15)" style="background:rgba(248,249,250,0.95);" />
+                <button type="button" id="apply-promo-btn" class="btn btn-light btn-sm">Apply</button>
+                <button type="button" id="remove-promo-btn" class="btn btn-outline btn-sm" style="display:none; color:#fff; border-color:rgba(255,255,255,0.35);">Remove</button>
+              </div>
+              <div id="co-coupon-feedback" class="coupon-feedback coupon-feedback-dark" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid rgba(248,249,250,0.18); padding-top:1rem; display:grid; gap:0.55rem; font-size:0.92rem;">
+            <div style="display:flex; justify-content:space-between; color:var(--pale-slate);">
+              <span>Subtotal</span><strong id="co-subtotal" style="color:#fff;">₹0.00</strong>
+            </div>
+            <div id="co-bundle-row" style="display:none; justify-content:space-between; color:#8ce99a;">
+              <span>Combo Bundle (-10%)</span><strong id="co-bundle-amt">-₹0.00</strong>
+            </div>
+            <div id="co-discount-row" style="display:none; justify-content:space-between; color:#8ce99a;">
+              <span id="co-discount-label">Coupon Discount</span><strong id="co-discount">-₹0.00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; color:var(--pale-slate);">
+              <span>CGST (<span id="co-cgst-rate">9</span>%)</span><strong id="co-cgst" style="color:#fff;">₹0.00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; color:var(--pale-slate);">
+              <span>SGST (<span id="co-sgst-rate">9</span>%)</span><strong id="co-sgst" style="color:#fff;">₹0.00</strong>
+            </div>
+            <div id="co-shipping-row" style="display:flex; justify-content:space-between; color:var(--pale-slate);">
+              <span>Delivery Fee</span><strong id="co-shipping" style="color:#fff;">₹0.00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:1.25rem; font-weight:800; padding-top:0.55rem; border-top:1px solid rgba(248,249,250,0.18);">
+              <span>Total Payout</span><strong id="co-total">₹0.00</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Receipt Confirmation -->
+      <section id="checkout-receipt" class="card" style="display:none; max-width:720px; margin-inline:auto;">
+        <span class="tag tag-accent" id="receipt-tag">Order Confirmed</span>
+        <h2 id="receipt-title" style="font-family:var(--font-display); font-size:2.1rem; text-transform:uppercase; margin:0.75rem 0 0.35rem;">Thank You For Your Order</h2>
+        <p id="receipt-subtitle" style="margin:0 0 1.35rem;"></p>
+
+        <div class="quick-list" id="receipt-meta" style="margin-bottom:1.25rem;"></div>
+        <div id="receipt-items" style="display:grid; gap:0.6rem; margin-bottom:1.5rem;"></div>
+
+        <div class="ui-inline-dropdown">
+          <button type="button" class="btn btn-primary ui-dd-toggle" aria-expanded="false"><span id="receipt-actions-label">Order Actions</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="ui-inline-menu" hidden>
+            <a id="receipt-pdf-btn" href="#" class="ui-menu-item" style="display:none;" download>Download PDF Bill</a>
+            <button type="button" id="receipt-print-btn" class="ui-menu-item">Print Receipt</button>
+            <a id="receipt-profile-link" href="profile.html#membership" class="ui-menu-item">View Orders in Profile</a>
+            <a id="receipt-shop-link" href="index.html#shop" class="ui-menu-item">Continue Shopping</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/custom-select.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

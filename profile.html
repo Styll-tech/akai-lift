@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Profile — AKAI LIFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>try{if(sessionStorage.getItem("ironforge_navigating")==="1"){document.documentElement.classList.add("is-slide-entering");}if(localStorage.getItem("ironforge_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(_){}</script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">赤</span>
+        <span class="brand-stack"><span>AKAI<em>LIFT</em></span><span class="brand-jp-sub" aria-hidden="true">赤リフト</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#programs">Programs</a></li>
+          <li><a href="index.html#shop">Shop</a></li>
+          <li><a href="index.html#membership">Membership</a></li>
+          <li><a href="profile.html" class="active">My Profile</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Light / Dark Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button type="button" class="btn btn-ghost btn-sm cart-btn" data-open-cart aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Cart</span> <span class="cart-count-badge">0</span>
+        </button>
+        <div id="nav-auth-slot" class="nav-actions"></div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <!-- Profile Banner -->
+      <section class="profile-banner">
+        <div class="profile-identity">
+          <div class="profile-avatar-lg" id="profile-avatar">IF</div>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+              <span class="tag tag-accent" id="profile-plan-badge">Performance</span>
+              <span class="tag" id="profile-code-badge">AL-2026-0000</span>
+              <span class="live-pill" style="margin:0;"><span class="live-dot"></span> Active Member</span>
+            </div>
+            <h1 style="font-family:var(--font-display); font-size:2.1rem; text-transform:uppercase; margin:0.45rem 0 0.2rem;" id="profile-name">Loading...</h1>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.92rem;" id="profile-subline"></p>
+          </div>
+        </div>
+
+        <div class="profile-kpis">
+          <div class="kpi-box">
+            <strong id="kpi-workouts">0</strong>
+            <span>Workouts Logged</span>
+          </div>
+          <div class="kpi-box">
+            <strong id="kpi-classes">0</strong>
+            <span>Classes Booked</span>
+          </div>
+          <div class="kpi-box">
+            <strong id="kpi-bmi">—</strong>
+            <span>Current BMI</span>
+          </div>
+          <div class="kpi-box">
+            <strong id="kpi-minutes">0m</strong>
+            <span>Training Time</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily Streak Card -->
+      <section class="streak-card" id="streak-card" aria-label="Daily Check-In Streak">
+        <div class="streak-confetti" id="streak-confetti" aria-hidden="true"></div>
+        <div class="streak-main">
+          <div class="streak-flame-wrap tier-0" id="streak-flame-wrap" aria-hidden="true">
+            <svg class="streak-flame-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path class="flame-outer" d="M13.5 2.2c.2 2.4-.9 4.2-2.4 5.7-1.1 1.1-2.1 2.2-2.1 4.1 0 1.4.8 2.6 2 3.1-.5-1-.3-2.2.5-3.1.9-1 1.9-1.9 2.1-3.5 1.8 1.5 3.4 3.7 3.4 6.6 0 3.7-2.8 6.9-6.9 6.9C6.4 22 4 19.3 4 15.6c0-2.9 1.7-5.6 3.9-7.8C9.9 5.8 12.1 4.2 13.5 2.2z"/>
+              <path class="flame-inner" d="M12.1 10.6c-.8.9-1.4 1.8-1.4 3 0 1.7 1.2 3.1 2.9 3.1 1.6 0 2.7-1.2 2.7-2.9 0-1.5-1-2.8-2.3-3.8-.1 1-.9 1.7-1.9.6z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="streak-number-row">
+              <span class="streak-count" id="streak-count">0</span>
+              <span class="streak-unit" id="streak-unit">day streak</span>
+            </div>
+            <p class="streak-message" id="streak-message">Check in today to keep your streak alive</p>
+            <div class="streak-substats">
+              <span>Longest streak: <strong id="streak-longest">0</strong> days</span>
+              <span class="streak-sep" aria-hidden="true">•</span>
+              <span>Total days: <strong id="streak-total">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="streak-right">
+          <div class="streak-week" id="streak-week" aria-label="Last 7 days"></div>
+          <button type="button" class="btn btn-primary streak-checkin-btn" id="streak-checkin-btn">Check in today</button>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <div class="profile-tabs" id="profile-tabs">
+        <button type="button" class="pill-btn active" data-tab="overview">Overview &amp; QR Pass</button>
+        <button type="button" class="pill-btn" data-tab="schedule">Classes &amp; Schedule</button>
+        <button type="button" class="pill-btn" data-tab="trainers">Trainers &amp; PT</button>
+        <button type="button" class="pill-btn" data-tab="calculator">BMI &amp; Calculators</button>
+        <button type="button" class="pill-btn" data-tab="facilities">Facilities</button>
+        <button type="button" class="pill-btn" data-tab="workouts">Workout Log &amp; Chart</button>
+        <button type="button" class="pill-btn" data-tab="edit">Edit Profile</button>
+        <button type="button" class="pill-btn" data-tab="membership">Membership &amp; Security</button>
+        <button type="button" class="pill-btn" data-tab="support">Help &amp; Support</button>
+      </div>
+
+      <!-- Tab 1: Overview & QR Pass -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="grid-2">
+          <div class="card">
+            <span class="eyebrow">24/7 Club Entry</span>
+            <h3 style="margin-bottom:1rem;">Digital Member Check-In Pass</h3>
+            <div class="qr-pass">
+              <div class="qr-frame" id="qr-container"></div>
+              <div>
+                <div class="qr-pass-eyebrow">Scan At Turnstile</div>
+                <div style="font-family:var(--font-display); font-size:1.55rem; margin:0.2rem 0; color:#ffffff;" id="qr-member-name">Member</div>
+                <div class="qr-pass-meta">Front-Desk Pass ID: <strong id="qr-member-code">IF-2026</strong></div>
+                <div class="qr-pass-meta">Access: <strong id="qr-plan-name">Performance</strong></div>
+                <div class="qr-pass-since" id="qr-member-since">Member since —</div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;">
+              <h4 style="margin:0 0 0.65rem;">Athlete Bio &amp; Focus</h4>
+              <p id="overview-bio" style="color:var(--text-secondary); font-size:0.92rem; margin:0;">No bio added yet.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Body &amp; Goal Snapshot</span>
+            <h3 style="margin-bottom:1rem;">Current Fitness Metrics</h3>
+            <div class="macro-grid" style="margin-top:0;">
+              <div class="macro-box">
+                <strong id="ov-weight">—</strong>
+                <span>Current Weight</span>
+              </div>
+              <div class="macro-box">
+                <strong id="ov-target">—</strong>
+                <span>Target Weight</span>
+              </div>
+              <div class="macro-box">
+                <strong id="ov-height">—</strong>
+                <span>Height</span>
+              </div>
+            </div>
+            <div class="quick-list" style="margin-bottom:1rem;">
+              <li><span>Primary Goal</span><strong id="ov-goal">—</strong></li>
+              <li><span>Experience Level</span><strong id="ov-level">—</strong></li>
+              <li><span>BMI Category</span><strong id="ov-bmi-cat">—</strong></li>
+              <li><span>Emergency Contact</span><strong id="ov-emergency">Not set</strong></li>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="jump-edit-btn">Update Metrics &amp; Bio</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.5rem;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">Next Booked Classes</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="jump-schedule-btn">+ Book More</button>
+            </div>
+            <div id="overview-classes-list" style="display:grid; gap:0.75rem;"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">Recent Workouts</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="jump-workout-btn">+ Log Workout</button>
+            </div>
+            <div id="overview-workouts-list" style="display:grid; gap:0.75rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Edit Profile & Metrics -->
+      <section class="tab-panel" id="tab-edit">
+        <form class="card" id="edit-profile-form">
+          <span class="eyebrow">Personalization</span>
+          <h3 style="font-family:var(--font-display); font-size:1.7rem; text-transform:uppercase; margin:0 0 1.25rem;">Edit Member Profile</h3>
+          <div id="demo-profile-lock-notice" style="display:none; background:rgba(186,24,27,0.08); border:1px solid rgba(186,24,27,0.28); color:var(--text-primary); border-radius:10px; padding:0.75rem 0.95rem; font-size:0.88rem; font-weight:600; margin-bottom:1.1rem;">
+            Shared Demo Account: Profile, email, and password changes are locked so everyone can explore the portal. Create your own account to customize details.
+          </div>
+
+          <div class="field" style="margin-bottom:1.25rem;">
+            <label>Avatar Badge Shade</label>
+            <div class="color-swatches" id="avatar-swatches">
+              <button type="button" class="swatch-btn" data-color="#212529" style="background:#212529;" aria-label="Carbon Black"></button>
+              <button type="button" class="swatch-btn" data-color="#343A40" style="background:#343A40;" aria-label="Gunmetal"></button>
+              <button type="button" class="swatch-btn" data-color="#495057" style="background:#495057;" aria-label="Iron Grey"></button>
+              <button type="button" class="swatch-btn" data-color="#6C757D" style="background:#6C757D;" aria-label="Slate Grey"></button>
+              <button type="button" class="swatch-btn" data-color="#DEE2E6" style="background:#DEE2E6;" aria-label="Alabaster Grey"></button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="edit-name">Full Name</label>
+              <input id="edit-name" type="text" class="input" required />
+            </div>
+            <div class="field">
+              <label for="edit-phone">Phone Number</label>
+              <input id="edit-phone" type="tel" class="input" />
+            </div>
+            <div class="field">
+              <label for="edit-goal">Primary Fitness Goal</label>
+              <select id="edit-goal" class="input">
+                <option value="Muscle Gain">Muscle Gain</option>
+                <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
+                <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
+                <option value="Strength & Powerlifting">Strength &amp; Powerlifting</option>
+                <option value="Athletic Mobility">Athletic Mobility</option>
+                <option value="General Health">General Health</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edit-level">Experience Level</label>
+              <select id="edit-level" class="input">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edit-age">Age</label>
+              <input id="edit-age" type="number" class="input" min="14" max="100" />
+            </div>
+            <div class="field">
+              <label for="edit-gender">Gender</label>
+              <select id="edit-gender" class="input">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="prefer_not">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edit-height">Height (cm)</label>
+              <input id="edit-height" type="number" step="0.5" class="input" min="100" max="250" />
+            </div>
+            <div class="field">
+              <label for="edit-weight">Current Weight (kg)</label>
+              <input id="edit-weight" type="number" step="0.1" class="input" min="30" max="250" />
+            </div>
+            <div class="field">
+              <label for="edit-target-weight">Target Weight (kg)</label>
+              <input id="edit-target-weight" type="number" step="0.1" class="input" min="30" max="250" />
+            </div>
+            <div class="field">
+              <label for="edit-emergency">Emergency Contact</label>
+              <input id="edit-emergency" type="text" class="input" placeholder="Name & phone number" />
+            </div>
+            <div class="field field-full">
+              <label for="edit-bio">Training Bio / Milestones</label>
+              <textarea id="edit-bio" rows="3" class="input" placeholder="What are you training toward this season?"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:1.35rem;">Save Profile Changes</button>
+        </form>
+      </section>
+
+      <!-- Tab 2: Classes & Weekly Schedule -->
+      <section class="tab-panel" id="tab-schedule">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <span class="eyebrow">My Reservations</span>
+          <h3 style="margin:0 0 1.25rem;">My Upcoming Booked Classes</h3>
+          <div class="schedule-grid" id="profile-classes-grid"></div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Live Timetable</span>
+          <h3 style="margin:0 0 0.4rem;">Weekly Class Schedule</h3>
+          <p style="margin-bottom:1.25rem;">Filter by day or training style and reserve your spot instantly.</p>
+
+          <div class="filter-bar" id="day-filters">
+            <button type="button" class="pill-btn active" data-day="All">All Days</button>
+            <button type="button" class="pill-btn" data-day="Monday">Mon</button>
+            <button type="button" class="pill-btn" data-day="Tuesday">Tue</button>
+            <button type="button" class="pill-btn" data-day="Wednesday">Wed</button>
+            <button type="button" class="pill-btn" data-day="Thursday">Thu</button>
+            <button type="button" class="pill-btn" data-day="Friday">Fri</button>
+            <button type="button" class="pill-btn" data-day="Saturday">Sat</button>
+            <button type="button" class="pill-btn" data-day="Sunday">Sun</button>
+          </div>
+
+          <div class="filter-bar" id="category-filters">
+            <button type="button" class="pill-btn active" data-cat="All">All Styles</button>
+            <button type="button" class="pill-btn" data-cat="Strength">Strength</button>
+            <button type="button" class="pill-btn" data-cat="HIIT">HIIT</button>
+            <button type="button" class="pill-btn" data-cat="Combat">Combat</button>
+            <button type="button" class="pill-btn" data-cat="Mobility">Mobility</button>
+          </div>
+
+          <div class="schedule-grid" id="profile-schedule-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Trainers & 1-on-1 Coaching -->
+      <section class="tab-panel" id="tab-trainers">
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+          <article class="card trainer-card">
+            <div class="trainer-banner">
+              <div class="trainer-monogram">MV</div>
+              <span class="tag tag-accent">CSCS • USAW-L2</span>
+            </div>
+            <div class="trainer-body">
+              <div>
+                <h3>Marcus Vance</h3>
+                <p class="trainer-role">Head of Strength &amp; Barbell</p>
+                <p>Former national powerlifter specializing in squat/deadlift mechanics and long-term hypertrophy periodization.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm book-pt-btn" data-coach="Marcus Vance">Book 1-on-1 Consult</button>
+            </div>
+          </article>
+
+          <article class="card trainer-card">
+            <div class="trainer-banner">
+              <div class="trainer-monogram">ER</div>
+              <span class="tag tag-accent">NASM-CPT • CF-L3</span>
+            </div>
+            <div class="trainer-body">
+              <div>
+                <h3>Elena Rostova</h3>
+                <p class="trainer-role">Metcon &amp; Conditioning Lead</p>
+                <p>Endurance &amp; hybrid athlete building bulletproof engines through sled work, erg intervals, and kettlebells.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm book-pt-btn" data-coach="Elena Rostova">Book 1-on-1 Consult</button>
+            </div>
+          </article>
+
+          <article class="card trainer-card">
+            <div class="trainer-banner">
+              <div class="trainer-monogram">DC</div>
+              <span class="tag tag-accent">Pro Boxing Coach</span>
+            </div>
+            <div class="trainer-body">
+              <div>
+                <h3>Darius Cole</h3>
+                <p class="trainer-role">Combat &amp; Striking Director</p>
+                <p>12-year striking veteran teaching crisp boxing footwork, Muay Thai combinations, and high-output bag conditioning.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm book-pt-btn" data-coach="Darius Cole">Book 1-on-1 Consult</button>
+            </div>
+          </article>
+
+          <article class="card trainer-card">
+            <div class="trainer-banner">
+              <div class="trainer-monogram">ST</div>
+              <span class="tag tag-accent">FRCms • RYT-500</span>
+            </div>
+            <div class="trainer-body">
+              <div>
+                <h3>Sora Takahashi</h3>
+                <p class="trainer-role">Mobility &amp; Recovery Specialist</p>
+                <p>Functional Range Conditioning specialist helping lifters restore shoulder, hip, and thoracic mobility.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm book-pt-btn" data-coach="Sora Takahashi">Book 1-on-1 Consult</button>
+            </div>
+          </article>
+        </div>
+
+        <form class="card" id="pt-consult-form">
+          <span class="eyebrow">Personal Training</span>
+          <h3 style="margin:0 0 0.4rem;">Request a 1-on-1 Coaching Session</h3>
+          <p style="margin-bottom:1.2rem;">Select a coach above or submit your preferred focus below and our coaching desk will confirm your time.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pt-coach-select">Preferred Coach</label>
+              <select id="pt-coach-select" class="input">
+                <option value="Marcus Vance">Marcus Vance (Strength &amp; Barbell)</option>
+                <option value="Elena Rostova">Elena Rostova (Metcon &amp; Conditioning)</option>
+                <option value="Darius Cole">Darius Cole (Combat &amp; Striking)</option>
+                <option value="Sora Takahashi">Sora Takahashi (Mobility &amp; Recovery)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pt-time-select">Preferred Time Window</label>
+              <select id="pt-time-select" class="input">
+                <option value="Morning (6 AM - 11 AM)">Morning (6 AM – 11 AM)</option>
+                <option value="Midday (11 AM - 4 PM)">Midday (11 AM – 4 PM)</option>
+                <option value="Evening (4 PM - 9 PM)">Evening (4 PM – 9 PM)</option>
+                <option value="Weekend">Weekend</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="pt-notes">Goals / Focus Areas</label>
+              <textarea id="pt-notes" rows="2" class="input" placeholder="e.g., Deadlift form check, hypertrophy split, or boxing pad work..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:1.1rem;">Submit Coaching Request</button>
+        </form>
+      </section>
+
+      <!-- Tab 4: BMI & Daily Calorie Calculator -->
+      <section class="tab-panel" id="tab-calculator">
+        <div class="calc-wrapper">
+          <form class="card" id="fitness-calc-form">
+            <span class="eyebrow">Body Metrics &amp; Nutrition</span>
+            <h3 style="margin:0 0 1.1rem;">BMI &amp; Daily Calorie Calculator</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calc-gender">Gender</label>
+                <select id="calc-gender" class="input">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="calc-age">Age (years)</label>
+                <input id="calc-age" type="number" class="input" value="26" min="14" max="90" required />
+              </div>
+              <div class="field">
+                <label for="calc-height">Height (cm)</label>
+                <input id="calc-height" type="number" class="input" value="175" min="110" max="240" required />
+              </div>
+              <div class="field">
+                <label for="calc-weight">Weight (kg)</label>
+                <input id="calc-weight" type="number" step="0.1" class="input" value="75" min="30" max="250" required />
+              </div>
+              <div class="field field-full">
+                <label for="calc-activity">Weekly Activity Level</label>
+                <select id="calc-activity" class="input">
+                  <option value="1.2">Sedentary (desk job, minimal exercise)</option>
+                  <option value="1.375">Lightly Active (1–2 workouts / week)</option>
+                  <option value="1.55" selected>Moderately Active (3–5 workouts / week)</option>
+                  <option value="1.725">Very Active (6–7 intense sessions / week)</option>
+                  <option value="1.9">Athlete (twice-daily training)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.35rem;">
+              <button type="submit" class="btn btn-primary">Calculate Metrics</button>
+              <button type="button" id="save-calc-profile" class="btn btn-outline">Save Metrics to Profile</button>
+            </div>
+          </form>
+
+          <div class="calc-results" id="calc-results">
+            <div>
+              <span class="tag tag-accent">Estimated Body Metrics</span>
+              <div style="display:flex; align-items:baseline; gap:1rem; margin-top:1rem;">
+                <div class="metric-big" id="res-bmi">24.5</div>
+                <div>
+                  <div style="font-weight:700; font-size:1.1rem; color:#ffffff;" id="res-bmi-cat">Healthy Weight</div>
+                  <div class="calc-subtext">Basal Metabolic Rate: <strong id="res-bmr" style="color:#ffffff;">1,724</strong> kcal/day</div>
+                </div>
+              </div>
+
+              <div class="macro-grid">
+                <div class="macro-box">
+                  <strong id="res-cut">2,172</strong>
+                  <span>Fat Loss kcal</span>
+                </div>
+                <div class="macro-box featured-macro">
+                  <strong id="res-maint">2,672</strong>
+                  <span>Maintenance kcal</span>
+                </div>
+                <div class="macro-box">
+                  <strong id="res-bulk">2,972</strong>
+                  <span>Lean Gain kcal</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="calc-subtext" style="margin:0;">
+              Recommended protein target: <strong style="color:#ffffff;" id="res-protein">150g / day</strong> (approx. 2.0g per kg of bodyweight) for optimal muscle retention and recovery.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Facilities & Club Zones -->
+      <section class="tab-panel" id="tab-facilities">
+        <div class="card">
+          <div style="margin-bottom:1.5rem;">
+            <span class="eyebrow">The Club Floor</span>
+            <h3 style="font-family:var(--font-display); font-size:1.85rem; text-transform:uppercase; margin:0 0 0.4rem;">18,500 Sq Ft Of Purpose-Built Zones</h3>
+            <p style="margin:0;">Dedicated training lanes, competition lifting equipment, and recovery amenities available with your membership.</p>
+          </div>
+          <div class="facility-feature">
+            <div class="facility-media">
+              <img src="assets/training-zone.jpg" alt="AKAI LIFT Turf Conditioning and Kettlebell Zone" />
+            </div>
+            <div class="facility-list">
+              <div class="facility-item">
+                <h4>01. Olympic &amp; Powerlifting Bays</h4>
+                <p>14 competition combo racks, calibrated kilo plates, specialty deadlift/safety squat bars, and chalk-friendly lifting platforms.</p>
+              </div>
+              <div class="facility-item">
+                <h4>02. 40-Meter Turf &amp; Conditioning Lane</h4>
+                <p>Weighted push/pull sleds, anchored battle ropes, Concept2 Rowers &amp; SkiErgs, Assault AirBikes, and cast-iron kettlebells up to 48kg.</p>
+              </div>
+              <div class="facility-item">
+                <h4>03. Recovery Lounge &amp; Contrast Suite</h4>
+                <p>92°C Finnish cedar dry sauna, dual 4°C cold plunge tubs, Normatec recovery boots, and quiet stretch deck.</p>
+              </div>
+              <div class="facility-item">
+                <h4>04. Locker Suites &amp; Protein Fuel Bar</h4>
+                <p>Private rainfall showers, towel service, biometric lockers, and freshly blended post-workout protein &amp; electrolyte shakes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Workout Log & Progress -->
+      <section class="tab-panel" id="tab-workouts">
+        <div class="grid-2" style="align-items:start;">
+          <form class="card" id="log-workout-form">
+            <span class="eyebrow">Training Tracker</span>
+            <h3 style="margin:0 0 1.2rem;">Log a Workout Session</h3>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="wo-title">Workout Title</label>
+                <input id="wo-title" type="text" class="input" placeholder="e.g., Lower Body Squat & RDL" required />
+              </div>
+              <div class="field">
+                <label for="wo-category">Category</label>
+                <select id="wo-category" class="input">
+                  <option value="Strength">Strength</option>
+                  <option value="HIIT">HIIT</option>
+                  <option value="Combat">Combat</option>
+                  <option value="Cardio">Cardio</option>
+                  <option value="Mobility">Mobility</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wo-date">Date</label>
+                <input id="wo-date" type="date" class="input" required />
+              </div>
+              <div class="field">
+                <label for="wo-duration">Duration (minutes)</label>
+                <input id="wo-duration" type="number" class="input" value="50" min="5" max="300" required />
+              </div>
+              <div class="field">
+                <label for="wo-calories">Est. Calories Burned</label>
+                <input id="wo-calories" type="number" class="input" value="380" min="0" max="3000" required />
+              </div>
+              <div class="field field-full">
+                <label for="wo-notes">PRs / Session Notes</label>
+                <textarea id="wo-notes" rows="2" class="input" placeholder="Weights lifted, RPE, or how you felt..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.15rem;">Add Workout to Log</button>
+          </form>
+
+          <div class="card">
+            <span class="eyebrow">Recent Output</span>
+            <h3 style="margin:0 0 0.75rem;">Calories Burned (Recent Sessions)</h3>
+            <div id="workout-chart" style="margin-bottom:1.25rem;"></div>
+            <h4 style="margin:0 0 0.75rem;">Workout History</h4>
+            <div id="workout-history-list" style="display:grid; gap:0.75rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Membership & Security -->
+      <section class="tab-panel" id="tab-membership">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <span class="eyebrow">Subscription</span>
+            <h3 style="margin:0 0 0.5rem;">Manage Membership Plan</h3>
+            <p style="margin-bottom:1.25rem;">Current plan: <strong style="color:var(--accent);" id="mem-current-label">—</strong></p>
+
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="mem-billing-select">Billing Cycle</label>
+              <select id="mem-billing-select" class="input">
+                <option value="monthly">Monthly Billing</option>
+                <option value="annual">Annual Billing (20% Discount)</option>
+              </select>
+            </div>
+
+            <div style="display:grid; gap:0.85rem;" id="mem-plan-cards"></div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Account Security</span>
+            <h3 style="margin:0 0 1rem;">Password &amp; Data</h3>
+            <div id="demo-password-lock-notice" style="display:none; background:rgba(186,24,27,0.08); border:1px solid rgba(186,24,27,0.28); color:var(--text-primary); border-radius:10px; padding:0.75rem 0.95rem; font-size:0.86rem; font-weight:600; margin-bottom:1rem;">
+              Password and email changes are disabled for the shared demo account.
+            </div>
+            <form id="change-password-form" style="display:grid; gap:0.9rem; margin-bottom:1.75rem;">
+              <div class="field">
+                <label for="pw-current">Current Password</label>
+                <input id="pw-current" type="password" class="input" required />
+              </div>
+              <div class="field">
+                <label for="pw-new">New Password (min 6 chars)</label>
+                <input id="pw-new" type="password" class="input" minlength="6" required />
+              </div>
+              <button type="submit" class="btn btn-outline">Update Password</button>
+            </form>
+
+            <div style="border-top:1px solid var(--border-subtle); padding-top:1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button type="button" id="profile-logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow">Shop Purchases</span>
+              <h3 style="margin:0;">My Order History</h3>
+            </div>
+            <a href="index.html#shop" class="btn btn-outline btn-sm">Shop Supplements &amp; Gear →</a>
+          </div>
+          <div id="profile-orders-list" style="display:grid; gap:0.75rem;"></div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow">Wishlist</span>
+              <h3 style="margin:0;">My Saved Favorites</h3>
+            </div>
+            <a href="index.html#shop" class="btn btn-outline btn-sm">Browse Shop →</a>
+          </div>
+          <div id="profile-favorites-list" style="display:grid; gap:0.75rem;"></div>
+        </div>
+      </section>
+
+      <!-- Tab 6: Help & Customer Support -->
+      <section class="tab-panel" id="tab-support">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow">AKAI LIFT Care</span>
+              <h3 style="margin:0;">Customer Support &amp; Order Help</h3>
+              <p style="margin:0.3rem 0 0; color:var(--text-secondary); font-size:0.9rem;">Track your open tickets, view replies from our club desk, or raise a new request anytime.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-open-support>+ Raise Support Ticket</button>
+          </div>
+
+          <div class="support-faq-list" style="margin-bottom:0.25rem;">
+            <details class="support-faq-item">
+              <summary>How do I cancel an order before packing, after packing, or after dispatch?</summary>
+              <p>Go to <strong>Membership &amp; Security → My Order History</strong>, open <strong>Order Options</strong>, and pick <strong>Cancel Order</strong>. Orders before or after packing cancel immediately with automatic refund initiation; if already dispatched, our courier/desk intercepts or processes your refund upon return.</p>
+            </details>
+            <details class="support-faq-item">
+              <summary>Where do I download my official GST invoice bill PDF?</summary>
+              <p>Open <strong>Order Options</strong> on any order and select <strong>Download Server PDF</strong> for a clean formatted PDF bill or <strong>Download GST Invoice</strong> to print directly.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow">Ticket History</span>
+              <h3 style="margin:0;">My Support Tickets</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="profile-new-ticket-btn" data-open-support>New Ticket</button>
+          </div>
+          <div id="profile-support-list" style="display:grid; gap:0.85rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+      <!-- Cancel Order Modal -->
+      <div class="modal-backdrop" id="cancel-order-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cancel-order-title" style="max-width:480px;">
+          <button type="button" class="modal-close" id="cancel-order-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+          <span class="tag tag-accent" id="cancel-order-stage-pill">Order Placed</span>
+          <h3 id="cancel-order-title" style="font-family:var(--font-display); font-size:1.65rem; text-transform:uppercase; margin:0.6rem 0 0.35rem;">Cancel Order</h3>
+          <p id="cancel-order-stage-note" style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 1rem;"></p>
+
+          <form id="cancel-order-form" style="display:grid; gap:0.85rem;">
+            <input type="hidden" id="cancel-order-code" />
+            <div class="field">
+              <label for="cancel-reason-select">Reason for Cancellation</label>
+              <select id="cancel-reason-select" class="input" required>
+                <option value="Ordered by mistake">Ordered by mistake</option>
+                <option value="Need to change items, size, or flavour">Need to change items, size, or flavour</option>
+                <option value="Shipping address needs update">Shipping address needs update</option>
+                <option value="Delivery timeline too long">Delivery timeline too long</option>
+                <option value="Found another option">Found another option</option>
+                <option value="Other">Other reason</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cancel-reason-note">Additional Details (Optional)</label>
+              <textarea id="cancel-reason-note" rows="2" class="input" maxlength="220" placeholder="Add any note for our dispatch or refund team..."></textarea>
+            </div>
+            <div id="cancel-order-error" class="form-error" role="alert"></div>
+            <div style="display:flex; justify-content:flex-end; gap:0.65rem; flex-wrap:wrap; margin-top:0.25rem;">
+              <button type="button" id="cancel-order-keep-btn" class="btn btn-outline btn-sm">Keep Order</button>
+              <button type="submit" id="cancel-order-confirm-btn" class="btn btn-danger btn-sm">Confirm Cancellation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Printable GST Tax Invoice Modal -->
+      <div class="modal-backdrop" id="gst-invoice-modal" aria-hidden="true">
+        <div class="modal-card gst-invoice-card" role="dialog" aria-modal="true" aria-labelledby="gst-inv-heading">
+          <button type="button" class="modal-close no-print" id="gst-inv-close-btn" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+          <div id="gst-invoice-sheet" class="gst-invoice-sheet">
+            <div class="gst-inv-header">
+              <div class="gst-inv-brand">
+                <span class="brand-mark" aria-hidden="true">赤</span>
+                <div>
+                  <h2 id="gst-inv-heading" style="margin:0; font-size:1.35rem; letter-spacing:0.03em;">TAX INVOICE</h2>
+                  <strong id="gst-inv-biz-name">AKAI LIFT</strong>
+                  <div id="gst-inv-biz-meta" class="gst-inv-muted">420 Forge District Blvd, Suite 100 • GSTIN: 27AABCI1234F1Z5</div>
+                </div>
+              </div>
+              <div class="gst-inv-id-box">
+                <div><span>Invoice No</span><strong id="gst-inv-no">INV-2026-0000</strong></div>
+                <div><span>Order ID</span><strong id="gst-inv-ord-code">ORD-2026-0000</strong></div>
+                <div><span>Invoice Date</span><strong id="gst-inv-date">—</strong></div>
+              </div>
+            </div>
+
+            <div class="gst-inv-parties">
+              <div>
+                <small>BILLED TO / CUSTOMER</small>
+                <strong id="gst-inv-cust-name">—</strong>
+                <div id="gst-inv-cust-contact" class="gst-inv-muted">—</div>
+                <div id="gst-inv-cust-addr" class="gst-inv-muted">—</div>
+              </div>
+              <div>
+                <small>PAYMENT &amp; FULFILLMENT</small>
+                <strong id="gst-inv-pay-mode">—</strong>
+                <div id="gst-inv-pay-status" class="gst-inv-muted">—</div>
+                <div id="gst-inv-order-status" class="gst-inv-muted">—</div>
+              </div>
+            </div>
+
+            <div class="gst-inv-table-wrap">
+              <table class="gst-inv-table">
+                <thead>
+                  <tr>
+                    <th>Item Description</th>
+                    <th>HSN / SAC</th>
+                    <th>Variant</th>
+                    <th>Rate</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="gst-inv-items-body"></tbody>
+              </table>
+            </div>
+
+            <div class="gst-inv-summary">
+              <div class="gst-inv-notes">
+                <small>GST &amp; DECLARATION</small>
+                <p>Intra-state GST split equally into CGST (9%) and SGST (9%) on taxable value after discounts. Goods sold are for personal athletic nutrition and training use.</p>
+              </div>
+              <div id="gst-inv-totals" class="gst-inv-totals"></div>
+            </div>
+
+            <div class="gst-inv-footer">
+              <span>AKAI LIFT • Authorized Computer-Generated GST Invoice</span>
+              <span id="gst-inv-gstin-foot">GSTIN: 27AABCI1234F1Z5</span>
+            </div>
+          </div>
+
+          <div class="gst-inv-actions no-print">
+            <div class="ui-inline-dropdown">
+              <button type="button" class="btn btn-primary btn-sm ui-dd-toggle" aria-expanded="false"><span>Invoice Actions</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+              <div class="ui-inline-menu" hidden>
+                <button type="button" id="gst-inv-print-btn" class="ui-menu-item">Print / Save as PDF</button>
+                <a id="gst-inv-pdf-link" href="#" class="ui-menu-item" download>Download Server PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coach Detail Modal -->
+      <div id="coach-modal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coach-modal-name">
+          <button type="button" class="modal-close" id="coach-modal-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+          <span class="tag tag-accent" id="coach-modal-cert">CSCS</span>
+          <h3 id="coach-modal-name" style="font-family:var(--font-display); font-size:1.8rem; text-transform:uppercase; margin:0.75rem 0 0.25rem;">Coach</h3>
+          <p id="coach-modal-role" style="font-weight:700; color:var(--iron-grey); margin:0 0 0.85rem;"></p>
+          <p id="coach-modal-bio" style="color:var(--text-secondary); margin:0 0 1rem;"></p>
+          <ul id="coach-modal-focus" class="perk-list" style="margin-bottom:1.25rem;"></ul>
+          <button type="button" id="coach-modal-book-btn" class="btn btn-primary" style="width:100%;">Select Coach for 1-on-1 Session</button>
+        </div>
+      </div>
+
+  <script src="js/custom-select.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b090a"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#e5383b" stroke-opacity="0.4" stroke-width="8"/>
+  <rect x="116" y="116" width="280" height="280" rx="36" fill="#ba181b"/>
+  <rect x="132" y="132" width="248" height="248" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="6"/>
+  <text x="256" y="308" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="800" font-size="164" fill="#ffffff">赤</text>
+</svg>

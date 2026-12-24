@@ -1,0 +1,317 @@
+/* ==========================================================================
+   AKAI LIFT — Clean Interaction & Motion Layer (index.html)
+   Subtle, human-crafted transitions using :root tokens from styles.css.
+   No artificial cursor overlays, stub bars, or splash blockers.
+   ========================================================================== */
+
+:root {
+  --anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-fast: 0.25s;
+}
+
+/* 1. Navbar Scrolled Elevation, Link Hover Underline & Scroll-Spy */
+.navbar {
+  transition:
+    background-color var(--anim-fast) var(--anim-ease),
+    box-shadow var(--anim-fast) var(--anim-ease),
+    border-color var(--anim-fast) var(--anim-ease);
+}
+
+.navbar.is-scrolled {
+  background-color: var(--bg-card);
+  border-bottom-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.25s var(--anim-ease);
+}
+
+@media (min-width: 980px) {
+  .nav-links a::after {
+    bottom: -6px;
+  }
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-spy-active::after {
+  transform: scaleX(1);
+}
+
+.nav-links a.is-spy-active {
+  color: var(--accent);
+}
+
+/* 2. Hero Crisp Typography & Gentle Background Depth */
+.hero-bg img {
+  transform: scale(1.03);
+  transition: transform 0.14s linear;
+}
+
+.hero-stats .stat-item strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Pricing Card Subtle Hover Lift */
+.pricing-card {
+  transition:
+    transform 0.25s var(--anim-ease),
+    box-shadow 0.25s var(--anim-ease),
+    border-color 0.25s var(--anim-ease);
+}
+
+.pricing-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* 4. Shop Image Zoom, Cart Bump & Filter Transition */
+.product-media img {
+  transition: transform 0.38s var(--anim-ease);
+}
+
+.product-card:hover .product-media img {
+  transform: scale(1.04);
+}
+
+@keyframes cartBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-open-cart].is-cart-bumped,
+[data-open-cart].is-cart-bumped .cart-count-badge {
+  animation: cartBump 0.36s var(--anim-ease);
+}
+
+@keyframes shopCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#shop-grid .product-card.is-shop-entering {
+  animation: shopCardIn 0.34s var(--anim-ease) var(--shop-stagger, 0ms) both;
+}
+
+/* 5. Modals & Cart Drawer Polish */
+.modal-backdrop {
+  transition:
+    opacity 0.25s var(--anim-ease),
+    visibility 0.25s var(--anim-ease);
+  visibility: hidden;
+}
+
+.modal-backdrop.open {
+  visibility: visible;
+}
+
+.modal-card {
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  transition:
+    transform 0.28s var(--anim-ease),
+    opacity 0.25s var(--anim-ease);
+}
+
+.modal-backdrop.open .modal-card {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.cart-drawer {
+  transition: transform 0.32s var(--anim-ease);
+}
+
+/* 6. Tactile Button Press */
+.btn:active,
+.pill-btn:active {
+  transform: scale(0.97);
+}
+
+/* 7. Contact Form Focus, Invalid Shake & Submit States */
+#contact-form .input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+@keyframes fieldShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+  75% {
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+#contact-form .input.is-invalid-shake {
+  border-color: var(--danger);
+  animation: fieldShake 0.32s var(--anim-ease);
+}
+
+#contact-form button[type="submit"].is-loading {
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+#contact-form button[type="submit"].is-success {
+  background: var(--success);
+}
+
+/* 8. Toast & Footer Polish */
+.toast {
+  transform: translate3d(-14px, 6px, 0);
+  transition:
+    opacity 0.28s var(--anim-ease),
+    transform 0.28s var(--anim-ease);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.footer .container {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s var(--anim-ease),
+    transform 0.45s var(--anim-ease);
+}
+
+.footer .container.is-footer-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.footer ul a {
+  display: inline-block;
+  transition: transform 0.22s var(--anim-ease), color 0.22s var(--anim-ease);
+}
+
+.footer ul a:hover {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* 9. Back-to-Top Floating Button (no transform on direct child of body) */
+.back-to-top-btn {
+  position: fixed;
+  right: 1.15rem;
+  bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 175;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.26s var(--anim-ease),
+    visibility 0.26s var(--anim-ease),
+    background-color 0.22s var(--anim-ease);
+}
+
+@media (min-width: 980px) {
+  .back-to-top-btn {
+    bottom: 1.4rem;
+  }
+}
+
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.back-to-top-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(0, 6px, 0);
+  transition: transform 0.28s var(--anim-ease);
+}
+
+.back-to-top-btn.is-visible .back-to-top-inner {
+  transform: translate3d(0, 0, 0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--accent-hover);
+}
+
+.back-to-top-btn:hover .back-to-top-inner {
+  transform: translate3d(0, -2px, 0);
+}
+
+.back-to-top-btn:active .back-to-top-inner {
+  transform: scale(0.95);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero-bg img {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .nav-links a::after,
+  .pricing-card,
+  .modal-backdrop,
+  .modal-card,
+  .cart-drawer,
+  .toast,
+  .footer .container,
+  .footer ul a,
+  .back-to-top-btn,
+  .back-to-top-inner {
+    transition: none !important;
+  }
+  [data-open-cart].is-cart-bumped,
+  #shop-grid .product-card.is-shop-entering,
+  #contact-form .input.is-invalid-shake {
+    animation: none !important;
+  }
+  .footer .container {
+    opacity: 1;
+    transform: none;
+  }
+}
