@@ -1906,10 +1906,50 @@
     el("md-streak-longest").textContent = `${streak.longest} day${streak.longest === 1 ? "" : "s"}`;
     el("md-streak-total").textContent = String(streak.total_days || 0);
     el("md-streak-last").textContent = checkins[0]?.checkin_date || "None";
-    el("md-checkin-date").value = todayIsoLocal();
+    const dateInp = el("md-checkin-date");
+    if (dateInp) {
+      dateInp.value = todayIsoLocal();
+      dateInp.max = todayIsoLocal();
+    }
     el("md-fix-streak-val").value = streak.current || 0;
 
+    renderMemberStreakWeek(u.id, streak);
     renderMemberCheckinsHistory(u.id, checkins);
+  }
+
+  function renderMemberStreakWeek(userId, streak) {
+    const wrap = el("md-streak-week-editor");
+    if (!wrap) return;
+    wrap.textContent = "";
+    const days = Array.isArray(streak?.last_7_days) ? streak.last_7_days : [];
+    days.forEach((d, idx) => {
+      const isToday = idx === days.length - 1;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `admin-streak-day-btn${d.done ? " is-done" : ""}${isToday ? " is-today" : ""}`;
+      btn.title = d.done
+        ? `${d.label} (${d.date}) — Checked in (click to remove)`
+        : `${d.label} (${d.date}) — Skipped (click to fill)`;
+
+      const dot = document.createElement("span");
+      dot.className = "day-dot";
+      dot.textContent = d.done ? "✓" : "+";
+
+      const lbl = document.createElement("small");
+      lbl.textContent = `${d.label} ${String(d.date || "").slice(8)}`;
+
+      btn.append(dot, lbl);
+      btn.addEventListener("click", async () => {
+        if (d.done) {
+          const ok = await confirmAction("Are you sure?", `Remove check-in for ${d.date}?`);
+          if (!ok) return;
+          await runMemberStreakAction(userId, { action: "remove_date", checkin_date: d.date }, `Removed check-in for ${d.date}.`);
+        } else {
+          await runMemberStreakAction(userId, { action: "add_checkin", checkin_date: d.date }, `Filled skipped day (${d.date})!`);
+        }
+      });
+      wrap.appendChild(btn);
+    });
   }
 
   function renderMemberCheckinsHistory(userId, checkins) {
@@ -4316,6 +4356,12 @@
       } catch (err) {
         showToast(err.message || "Could not reset profile.", "error");
       }
+    });
+
+    el("md-fill-week-btn")?.addEventListener("click", async () => {
+      const u = state.activeMemberDetail?.user;
+      if (!u) return;
+      await runMemberStreakAction(u.id, { action: "fill_missed_week" }, `Filled skipped days in the last 7 days for ${u.full_name}!`);
     });
 
     el("md-add-checkin-btn")?.addEventListener("click", async () => {

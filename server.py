@@ -4436,6 +4436,14 @@ class GymHandler(BaseHTTPRequestHandler):
                             (uid, parsed_d.isoformat(), now),
                         )
                         log_admin_action(conn, admin, "Manual Check-In", "user", str(uid), f"Added check-in on {parsed_d.isoformat()} for {member['full_name']}")
+                    elif action == "fill_missed_week":
+                        for offset in range(7):
+                            d_str = (today_d - timedelta(days=offset)).isoformat()
+                            conn.execute(
+                                "INSERT OR IGNORE INTO checkins (user_id, checkin_date, created_at) VALUES (?, ?, ?)",
+                                (uid, d_str, now),
+                            )
+                        log_admin_action(conn, admin, "Fill Skipped Days", "user", str(uid), f"Filled missed check-in days (last 7 days) for {member['full_name']}")
                     elif action == "remove_date":
                         raw_date = str(data.get("checkin_date", "")).strip()[:10]
                         conn.execute("DELETE FROM checkins WHERE user_id = ? AND checkin_date = ?", (uid, raw_date))
