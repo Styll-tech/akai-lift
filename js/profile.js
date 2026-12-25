@@ -530,7 +530,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       img.style.objectFit = "cover";
       avatarEl.appendChild(img);
     } else {
-      avatarEl.textContent = initials || "IF";
+      avatarEl.textContent = initials || "AL";
     }
 
     const memStatus = (u.membership_status || "active").toLowerCase();

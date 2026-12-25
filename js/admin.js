@@ -1649,13 +1649,13 @@
       img.style.objectFit = "cover";
       av.appendChild(img);
     } else {
-      const initials = (member.full_name || "IF")
+      const initials = (member.full_name || "AL")
         .split(" ")
         .filter(Boolean)
         .slice(0, 2)
         .map((p) => p[0].toUpperCase())
         .join("");
-      av.textContent = initials || "IF";
+      av.textContent = initials || "AL";
     }
     return av;
   }
@@ -1849,13 +1849,13 @@
       img.style.objectFit = "cover";
       avWrap.appendChild(img);
     } else {
-      const initials = (u.full_name || "IF")
+      const initials = (u.full_name || "AL")
         .split(" ")
         .filter(Boolean)
         .slice(0, 2)
         .map((p) => p[0].toUpperCase())
         .join("");
-      avWrap.textContent = initials || "IF";
+      avWrap.textContent = initials || "AL";
     }
 
     el("md-modal-title").textContent = u.full_name || "Member Profile";

@@ -1369,7 +1369,7 @@
       const fg = getContrastText(bg);
       slot.innerHTML = `
         <a href="profile.html" class="nav-user-pill" title="Open Member Profile">
-          <span class="nav-avatar" style="background:${escapeHtml(bg)}; color:${fg};">${escapeHtml(initials || "IF")}</span>
+          <span class="nav-avatar" style="background:${escapeHtml(bg)}; color:${fg};">${escapeHtml(initials || "AL")}</span>
           <span class="nav-user-meta">
             <strong>${escapeHtml(u.full_name.split(" ")[0])}</strong>
             <small>${escapeHtml(u.plan_name)}</small>

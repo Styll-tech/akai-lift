@@ -2320,7 +2320,7 @@ def generate_invoice_pdf_bytes(conn: sqlite3.Connection, order_dict: dict) -> by
         c.roundRect(m, h - 78, 44, 44, 8, fill=1, stroke=0)
         c.setFillColor(colors.white)
         c.setFont("Helvetica-Bold", 17)
-        c.drawCentredString(m + 22, h - 62, "IF")
+        c.drawCentredString(m + 22, h - 62, "AL")
 
         # Left Brand & Address
         c.setFillColor(colors.white)
@@ -2329,14 +2329,13 @@ def generate_invoice_pdf_bytes(conn: sqlite3.Connection, order_dict: dict) -> by
 
         c.setFont("Helvetica", 8.8)
         c.setFillColor(colors.HexColor("#D4D4D8"))
-        addr_lines = simpleSplit(str(biz.get("address", "420 Forge District Blvd, Suite 100")), "Helvetica", 8.8, 250)[:2]
+        addr_lines = simpleSplit("New Delhi, India (sample address)", "Helvetica", 8.8, 250)[:2]
         ay = h - 64
         for line in addr_lines:
             c.drawString(m + 56, ay, line)
             ay -= 11
 
-        gst = biz.get("gst_number", "")
-        contact_line = f"GSTIN: {gst or '27AABCI1234F1Z5'}  |  {biz.get('phone', '')}  |  {biz.get('email', '')}"
+        contact_line = f"Demo only, not a tax invoice  |  {biz.get('email', 'desk@akailift.fit')}"
         c.setFillColor(ember_bright)
         c.setFont("Helvetica-Bold", 8.2)
         c.drawString(m + 56, ay - 2, contact_line[:68])
@@ -2348,7 +2347,7 @@ def generate_invoice_pdf_bytes(conn: sqlite3.Connection, order_dict: dict) -> by
         c.roundRect(badge_x, h - 50, badge_w, 20, 5, fill=1, stroke=0)
         c.setFillColor(red_ink if is_cancelled else ember_ink)
         c.setFont("Helvetica-Bold", 8.5)
-        c.drawCentredString(badge_x + badge_w / 2, h - 43, "CANCELLED INVOICE" if is_cancelled else "GST TAX INVOICE")
+        c.drawCentredString(badge_x + badge_w / 2, h - 43, "CANCELLED INVOICE" if is_cancelled else "DEMO INVOICE")
 
         c.setFillColor(colors.white)
         c.setFont("Helvetica-Bold", 10.5)
