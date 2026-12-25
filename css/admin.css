@@ -1180,6 +1180,10 @@ html[data-theme="dark"] .admin-streak-day-btn.is-done {
   padding: 2.65rem 0 0.25rem;
 }
 
+.admin-bill-sheet .admin-table {
+  min-width: 0;
+}
+
 .bill-head-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1199,8 +1203,8 @@ html[data-theme="dark"] .admin-streak-day-btn.is-done {
 }
 
 .bill-brand-row .brand-mark {
-  background: var(--bright-snow);
-  color: var(--carbon-black);
+  background: #ba181b;
+  color: #ffffff;
 }
 
 .bill-brand-row strong,
@@ -1689,6 +1693,37 @@ html[data-theme="dark"] .admin-chart-svg text {
 
 html[data-theme="dark"] .admin-bill-sheet {
   background: #ffffff;
+  color: #161a1d;
+  padding: 1.25rem;
+  margin-top: 2.2rem;
+  border-radius: 12px;
+}
+
+html[data-theme="dark"] .admin-bill-sheet .bill-info-box {
+  background: #f5f3f4;
+  border-color: #d3d3d3;
+  color: #161a1d;
+}
+
+html[data-theme="dark"] .admin-bill-sheet .bill-info-box small {
+  color: #575253;
+}
+
+html[data-theme="dark"] .admin-bill-sheet .admin-table th {
+  background: #161a1d;
+  color: #ffffff;
+  border-bottom-color: #d3d3d3;
+}
+
+html[data-theme="dark"] .admin-bill-sheet .admin-table td {
+  background: #ffffff;
+  color: #161a1d;
+  border-bottom-color: #e5e7eb;
+}
+
+html[data-theme="dark"] .admin-bill-sheet .bill-totals,
+html[data-theme="dark"] .admin-bill-sheet .bill-totals strong,
+html[data-theme="dark"] .admin-bill-sheet .bill-totals span {
   color: #161a1d;
 }
 
