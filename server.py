@@ -220,9 +220,68 @@ def render_error_page_bytes(status_code: int) -> bytes:
 
 
 def send_gmail_alert_async(event_type: str, auth_method: str, user_info: dict) -> None:
-    """Send a Gmail notification in a background thread when a member logs in or signs up."""
+    """Send an activity alert email: via HTTPS Apps Script on Render, or Gmail SMTP locally."""
+    subject = f"[AKAI LIFT] {event_type}: {user_info.get('full_name')} ({user_info.get('email')})"
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    body = (
+        f"AKAI LIFT — Member Activity Alert\n"
+        f"{'=' * 46}\n\n"
+        f"Event:       {event_type}\n"
+        f"Auth Method: {auth_method}\n"
+        f"Member Name: {user_info.get('full_name')}\n"
+        f"Member Email:{user_info.get('email')}\n"
+        f"Member ID:   {user_info.get('member_code')}\n"
+        f"Plan:        {user_info.get('plan_name', user_info.get('plan_id'))} ({user_info.get('billing_cycle')})\n"
+        f"Time:        {timestamp}\n"
+    )
+
     if os.environ.get("RENDER"):
+        mail_url = os.environ.get("MAIL_SCRIPT_URL", "").strip()
+        mail_secret = os.environ.get("MAIL_SCRIPT_SECRET", "").strip()
+        if not mail_url or not mail_secret:
+            sys.stderr.write(
+                f"[notify] {event_type} ({auth_method}) — Render mail alert skipped (MAIL_SCRIPT_URL or MAIL_SCRIPT_SECRET not set).\n"
+            )
+            return
+        if not mail_url.startswith("https://"):
+            sys.stderr.write("[notify] Render mail alert skipped (MAIL_SCRIPT_URL must use https://).\n")
+            return
+
+        def _render_worker() -> None:
+            try:
+                payload = json.dumps({
+                    "secret": mail_secret,
+                    "subject": subject,
+                    "body": body,
+                    "event_type": event_type,
+                    "auth_method": auth_method,
+                    "member_email": str(user_info.get("email", "")),
+                    "member_name": str(user_info.get("full_name", "")),
+                }).encode("utf-8")
+                req = urllib.request.Request(
+                    mail_url,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    resp_raw = resp.read().decode("utf-8", errors="ignore")
+                    status_code = getattr(resp, "status", 200)
+                    try:
+                        resp_json = json.loads(resp_raw) if resp_raw else {}
+                    except json.JSONDecodeError:
+                        resp_json = {}
+                    if status_code >= 400 or resp_json.get("ok") is False:
+                        err_msg = resp_json.get("error") or f"HTTP {status_code}"
+                        sys.stderr.write(f"[notify] Render mail alert rejected: {err_msg}\n")
+                        return
+                sys.stderr.write(f"[notify] Render mail alert sent for {user_info.get('email')} ({event_type}).\n")
+            except Exception as exc:
+                sys.stderr.write(f"[notify] Failed to send Render mail alert: {type(exc).__name__}\n")
+
+        threading.Thread(target=_render_worker, daemon=True).start()
         return
+
     cfg = load_config()
     admin_gmail = cfg.get("admin_gmail", "")
     app_password = cfg.get("gmail_app_password", "")
@@ -233,21 +292,9 @@ def send_gmail_alert_async(event_type: str, auth_method: str, user_info: dict) -
     def _worker() -> None:
         try:
             msg = EmailMessage()
-            msg["Subject"] = f"[AKAI LIFT] {event_type}: {user_info.get('full_name')} ({user_info.get('email')})"
+            msg["Subject"] = subject
             msg["From"] = admin_gmail
             msg["To"] = admin_gmail
-            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            body = (
-                f"AKAI LIFT — Member Activity Alert\n"
-                f"{'=' * 46}\n\n"
-                f"Event:       {event_type}\n"
-                f"Auth Method: {auth_method}\n"
-                f"Member Name: {user_info.get('full_name')}\n"
-                f"Member Email:{user_info.get('email')}\n"
-                f"Member ID:   {user_info.get('member_code')}\n"
-                f"Plan:        {user_info.get('plan_name', user_info.get('plan_id'))} ({user_info.get('billing_cycle')})\n"
-                f"Time:        {timestamp}\n"
-            )
             msg.set_content(body)
             with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=12) as smtp:
                 smtp.login(admin_gmail, app_password)
